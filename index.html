@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rishi Chaitanya Nalluri</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rishi Chaitanya Nalluri">
+<meta property="og:title" content="Rishi Chaitanya Nalluri">
+<meta property="og:description" content="M.S. in Artificial Intelligence at Penn State. Research in logarithmic optimization (ZenGrad, LogLU) and monocular 3D motion representation.">
+<meta property="og:url" content="https://rishichaitanya.com/">
+<meta name="description" content="M.S. in Artificial Intelligence at Penn State. Research in logarithmic optimization (ZenGrad, LogLU) and monocular 3D motion representation.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rishi Chaitanya Nalluri">
+<meta name="twitter:description" content="M.S. in Artificial Intelligence at Penn State.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    box-sizing:border-box;
+    --bg:#ffffff; --ink:#222831; --heading:#111111; --muted:#5c636e; --line:#e8e8e8; --border:#cccccc; --surface:#f7f7f9; --footer:#f2f3f3;
+    --accent:#224b8d; --accent-toggle:#4a90d9; --accent-soft:#eaeefe;
+    --chip-a-bg:#eceefe; --chip-a-fg:#3a3fd1; --chip-b-bg:#e1f5f7; --chip-b-fg:#0b6f7e;
+    --btn-bg:#222222; --btn-fg:#ffffff; --good:#1f9d55;
+    --c-kw:#7b3fc4; --c-str:#0c7a4b; --c-com:#737a85; --c-num:#b4570c;
+    --sans:-apple-system,BlinkMacSystemFont,"Roboto","Segoe UI","Helvetica Neue","Lucida Grande",Arial,sans-serif;
+    --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  html{scroll-behavior:smooth;background:var(--bg)}
+  [hidden]:not([hidden=until-found i]){display:none!important}
+  *{box-sizing:border-box}
+  img{max-width:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:18px;line-height:1.6;
+    display:flex;flex-direction:column;min-height:100svh;
+  }
+  a{color:inherit}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  button{font:inherit;color:inherit}
+  code,pre{font-family:var(--mono)}
+  .wrap{max-width:1280px;width:100%;margin:0 auto;padding-left:32px;padding-right:32px}
+  main.wrap{flex:1 0 auto}
+
+  /* ================= MASTHEAD ================= */
+  .masthead{border-bottom:1px solid var(--line);background:var(--bg)}
+  .masthead-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+  .brand{text-decoration:none;font-weight:700;font-size:21px;color:var(--heading)}
+  .nav{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;font-size:19px}
+  .nav a{text-decoration:none;padding:4px 0;color:var(--ink);border-bottom:2px solid transparent}
+  .nav a:hover{color:var(--heading);border-bottom-color:#c5c9cc}
+  .nav a.on{color:var(--heading);font-weight:600;border-bottom-color:var(--ink)}
+
+  /* ================= ACADEMIC HOME LAYOUT (Sidebar + Content) ================= */
+  .mm-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:64px;align-items:start;padding:38px 0 64px}
+  .sidebar{position:sticky;top:32px}
+  .author-avatar{width:196px;height:196px;border-radius:50%;overflow:hidden;border:1px solid var(--line);padding:5px;background:#fff;margin-bottom:18px}
+  .author-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center top;display:block}
+  .author-name{font-size:18px;font-weight:700;line-height:1.35;margin:0 0 8px;color:var(--heading)}
+  .author-bio{font-size:14.5px;color:var(--ink);line-height:1.5;margin:0 0 20px}
+  .author-bio p{margin:0}
+  .follow-btn{display:none;margin-bottom:12px;padding:6px 14px;font-size:14px;font-weight:500;border:1px solid var(--border);border-radius:4px;background:#fff;cursor:pointer}
+  .author-urls{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px;line-height:1.5}
+  .author-urls li{color:var(--ink)}
+  .author-urls a{text-decoration:none;color:var(--ink)}
+  .author-urls a:hover{text-decoration:underline}
+
+  /* Right column content */
+  .page-content{min-width:0}
+  .page-content p{margin:0 0 18px;font-size:18px;line-height:1.65;color:var(--ink)}
+  .page-content a{color:var(--accent);text-decoration:none}
+  .page-content a:hover{text-decoration:underline}
+  .motivation-box{
+    background:#f7f7f9;border-left:4px solid #d6d6d6;
+    padding:16px 20px;margin:22px 0;border-radius:5px;
+    color:#2b2b2b;font-size:17.5px;line-height:1.6;
+  }
+  .section-title{font-size:22px;font-weight:700;color:var(--heading);margin:30px 0 14px}
+
+  /* ================= NEWS + 3D STAGE TWO-COLUMN ================= */
+  .news-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr);gap:24px;align-items:stretch;margin-bottom:30px}
+  .scroll-box{
+    position:relative;overflow-y:auto;max-height:400px;
+    padding-right:12px;scrollbar-width:thin;
+  }
+  .scroll-box ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:16.5px;line-height:1.55;color:var(--ink)}
+  .scroll-fade{position:sticky;bottom:0;left:0;width:100%;height:28px;background:linear-gradient(to bottom,transparent,#ffffff);pointer-events:none;margin-top:-28px}
+  .stage-card{
+    position:relative;border:1px solid #e1e4e8;border-radius:12px;
+    background:#ffffff;overflow:hidden;min-height:340px;height:400px;
+    display:flex;flex-direction:column;
+  }
+  #hero-canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+  #hero-canvas:active{cursor:grabbing}
+  .hud{position:absolute;left:14px;right:14px;bottom:12px;font:12.5px/1.6 var(--mono);color:var(--muted);pointer-events:none}
+  .hud .r{display:flex;align-items:center;gap:8px}
+  .hud .sw{width:16px;height:3px;border-radius:2px;background:var(--c);flex:none}
+  .hud b{font-weight:500;color:var(--heading);font-variant-numeric:tabular-nums;margin-left:auto}
+  .hud .n{margin-top:4px;font-size:11.5px;opacity:.85}
+
+  /* ================= COLLAPSIBLE DETAILS SECTIONS ================= */
+  details.mm-sec{margin:26px 0}
+  details.mm-sec > summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:6px 0;user-select:none;
+  }
+  details.mm-sec > summary::-webkit-details-marker{display:none}
+  .sum-left{display:flex;align-items:center;gap:10px}
+  .sum-caret{
+    width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--heading);
+    transition:transform .2s;transform:rotate(-90deg);flex:none;
+  }
+  details.mm-sec[open] > summary .sum-caret{transform:rotate(0deg)}
+  details.mm-sec > summary h2{font-size:22px;font-weight:700;color:var(--heading);margin:0}
+
+  /* Selected Publications Toggle */
+  .pub-toggle-wrap{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#333}
+  .pub-toggle-wrap label{cursor:pointer;user-select:none}
+  .toggle-btn{
+    position:relative;width:50px;height:26px;border-radius:13px;border:none;
+    background:#cccccc;cursor:pointer;padding:0;transition:background-color .25s;
+  }
+  .toggle-btn.on{background:var(--accent-toggle)}
+  .toggle-thumb{
+    position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+    background:#ffffff;box-shadow:0 2px 4px rgba(0,0,0,.22);transition:transform .25s;
+  }
+  .toggle-btn.on .toggle-thumb{transform:translateX(24px)}
+
+  /* Publications Scroll Box */
+  .pub-box{
+    margin-top:10px;border:2px solid var(--border);border-radius:10px;
+    overflow-y:auto;max-height:520px;padding:16px;scrollbar-width:auto;background:#fff;
+  }
+  .pub-list{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+  .publication-item{display:flex;align-items:center;gap:18px}
+  .teaser-img{
+    width:150px;min-width:150px;aspect-ratio:4/3;border-radius:4px;
+    border:1px solid #dddddd;background:#ffffff;overflow:hidden;flex-shrink:0;
+    display:grid;place-items:center;
+  }
+  .teaser-img.soft{background:#f7f7f9}
+  .teaser-img img,.teaser-img svg{width:100%;height:100%;object-fit:contain;display:block}
+  .teaser-img svg text{font:500 10px var(--mono);fill:var(--muted)}
+  .publication-details{flex:1;min-width:0;font-size:16px;line-height:1.55}
+  .pub-title{font-size:17px;font-weight:700;color:var(--heading);margin:0 0 3px;line-height:1.35}
+  .pub-authors{margin:0 0 2px;color:var(--ink)}
+  .pub-venue{margin:0 0 5px;color:var(--muted);font-style:italic;font-size:15.5px}
+  .pub-badges{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:15px;color:#000d2d}
+  .pub-badges a,.pub-badges button{
+    background:none;border:0;padding:0;cursor:pointer;color:var(--accent);font:inherit;text-decoration:none;
+  }
+  .pub-badges a:hover,.pub-badges button:hover{text-decoration:underline}
+  .abs{margin-top:10px;padding:12px 14px;border-radius:6px;background:var(--surface);font-size:15px;color:var(--ink)}
+  .abs p{margin:0 0 8px;font-size:15px}
+  .abs p:last-child{margin-bottom:0}
+  .abs ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+
+  /* Scrollable list boxes */
+  .mm-box{
+    margin-top:10px;border:2px solid var(--border);border-radius:10px;
+    overflow-y:auto;max-height:250px;padding:14px 18px;scrollbar-width:auto;background:#fff;
+  }
+  .mm-box ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:16px;line-height:1.55}
+  .mm-box .sub{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+  .tag{display:inline-block;font:500 12px/1 var(--sans);padding:3px 7px;border-radius:4px;background:var(--surface);color:var(--muted);margin-right:6px;vertical-align:1px}
+  .tag.ok{background:var(--chip-b-bg);color:var(--chip-b-fg)}
+
+  /* ================= MODELS & PACKAGE DETAIL (KEPT AS IS) ================= */
+  .chip{font:500 13px/1 var(--sans);padding:6px 10px;border-radius:8px;background:var(--chip-a-bg);color:var(--chip-a-fg);white-space:nowrap;text-decoration:none}
+  .chip.b{background:var(--chip-b-bg);color:var(--chip-b-fg)}
+  .chip.n{background:var(--surface);color:var(--muted)}
+  .cmd{display:inline-flex;align-items:center;gap:10px;max-width:100%;font:13px/1.2 var(--mono);background:var(--surface);border-radius:9px;padding:6px 6px 6px 12px}
+  .cmd code{overflow-x:auto;white-space:nowrap;min-width:0}
+  .copy{display:inline-flex;align-items:center;gap:6px;flex:none;border:0;background:transparent;color:var(--muted);font:500 12px var(--sans);padding:6px 8px;border-radius:7px;cursor:pointer}
+  .copy:hover{background:var(--line);color:var(--heading)}
+
+  .mlayout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;align-items:start;padding-bottom:32px}
+  .mmain{min-width:0}
+  .mhead{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:32px}
+  .mhead h1{font-size:clamp(32px,4.5vw,44px);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:0 0 22px;color:var(--heading)}
+  .filters{display:grid;gap:32px;align-content:start;position:sticky;top:24px;padding-top:44px}
+  .fg h3{font-size:14px;font-weight:600;margin:0 0 12px;color:var(--heading)}
+  .fg label{display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer;font-size:15px}
+  .fg label span.c{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+  .fg input{accent-color:var(--heading);width:16px;height:16px;margin:0}
+  .search{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:12px 20px;border-radius:999px}
+  .search:focus{border-color:var(--heading);outline:none}
+  .count{font-size:14px;color:var(--muted);margin:16px 0 0;padding-bottom:14px}
+  .row{position:relative;padding:26px 0;border-top:1px solid var(--line)}
+  .row h2{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:0 0 6px;color:var(--heading)}
+  .row h2 a{text-decoration:none}
+  .row h2 a::after{content:"";position:absolute;inset:0}
+  .row:hover h2 a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .row p{color:var(--muted);margin:0 0 14px;max-width:60ch;font-size:16px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .meta .cmd{position:relative;z-index:1}
+  .empty{padding:40px 0;color:var(--muted);border-top:1px solid var(--line)}
+
+  .crumb{font-size:14px;color:var(--muted);padding-top:32px}
+  .crumb a{text-decoration:none}
+  .crumb a:hover{text-decoration:underline}
+  .pk-h h1{font-size:clamp(30px,4.5vw,40px);font-weight:600;letter-spacing:-.025em;margin:10px 0 8px;color:var(--heading);overflow-wrap:anywhere}
+  .pk-h p{font-size:17px;color:var(--muted);margin:0 0 18px;max-width:40em}
+  .fwtabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin:20px 0 0;gap:2px}
+  .fwtabs a{text-decoration:none;font-size:14px;font-weight:500;padding:7px 16px;border-radius:999px;color:var(--muted)}
+  .fwtabs a.on{background:var(--btn-bg);color:var(--btn-fg)}
+  .install{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:12px;padding:12px 12px 12px 18px;margin-top:20px;max-width:620px}
+  .install .pr{font:15px var(--mono);color:var(--muted)}
+  .install code{font-size:15px;overflow-x:auto;white-space:nowrap;min-width:0;flex:1}
+  .detail{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:64px;margin-top:36px;padding-bottom:32px}
+  .prose{min-width:0;font-size:16px}
+  .prose h2{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:48px 0 14px;color:var(--heading);scroll-margin-top:24px}
+  .prose h2:first-child{margin-top:0}
+  .prose p{max-width:68ch;margin:0 0 16px}
+  .prose ul{max-width:68ch;margin:0 0 16px;padding-left:20px}
+  .prose li{margin:0 0 8px}
+  .prose code.i{font-size:.88em;background:var(--surface);padding:2px 6px;border-radius:5px}
+  .prose a{border-bottom:1px solid var(--line);text-decoration:none}
+  .prose a:hover{border-bottom-color:var(--heading)}
+  .math{font:13.5px/1.9 var(--mono);background:var(--surface);border-radius:12px;padding:16px 20px;margin:0 0 18px;overflow-x:auto;white-space:pre;max-width:68ch}
+  .chart{border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;margin:22px 0 8px;background:var(--bg)}
+  .chart svg{width:100%;height:auto;display:block}
+  .chart .ax{font:11px var(--mono);fill:var(--muted)}
+  .chart .gl{stroke:var(--line);stroke-width:1}
+  .chart .ab{stroke:var(--muted);stroke-width:1;opacity:.6}
+  .cap{font-size:13px;color:var(--muted);margin:8px 2px 0;max-width:68ch}
+  .code{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 18px;background:var(--surface)}
+  .code-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 6px 16px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--muted)}
+  .code pre{margin:0;padding:16px 18px;overflow:auto;max-height:560px;font-size:13px;line-height:1.65;tab-size:4}
+  .tk{color:var(--c-kw)} .ts{color:var(--c-str)} .tc{color:var(--c-com);font-style:italic} .tn{color:var(--c-num)}
+  .tbl{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:12px}
+  .tbl table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+  .tbl th,.tbl td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl th{font-weight:600;color:var(--muted);font-size:13px;background:var(--surface)}
+  .tbl td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
+  .tbl td.d{font-family:var(--mono);font-size:13px;white-space:nowrap;color:var(--muted)}
+  .side{display:grid;gap:28px;align-content:start;font-size:14px}
+  .side h3{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 10px}
+  .kv{display:grid;gap:10px;margin:0}
+  .kv div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right;font-weight:500;color:var(--heading)}
+  .kv a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .jump{display:grid;gap:2px}
+  .jump button{text-align:left;border:0;background:none;color:var(--muted);padding:4px 0;cursor:pointer;font-size:14px}
+  .jump button:hover{color:var(--heading)}
+
+  /* ================= FOOTER ================= */
+  .page-footer{border-top:1px solid var(--line);background:var(--footer);margin-top:auto;padding:26px 0;font-size:14px;color:var(--muted)}
+  .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:10px 20px}
+  .foot-links a{text-decoration:none}
+  .foot-links a:hover{color:var(--heading);text-decoration:underline}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:960px){
+    .mm-layout{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:24px}
+    .sidebar{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+    .author-avatar{width:88px;height:88px;margin:0}
+    .author-head{flex:1;min-width:180px}
+    .author-bio{margin-bottom:0}
+    .author-urls-wrap{width:100%}
+    .follow-btn{display:inline-flex;align-items:center;gap:6px}
+    .author-urls{display:none;padding-top:6px}
+    .author-urls.open{display:grid}
+    .news-grid{grid-template-columns:minmax(0,1fr)}
+    .detail{grid-template-columns:minmax(0,1fr);gap:40px}
+    .side{order:-1;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .jump{display:none}
+  }
+  @media (max-width:820px){
+    .mlayout{grid-template-columns:minmax(0,1fr);gap:28px}
+    .mmain{display:contents}
+    .mhead{order:1;position:static;padding-top:24px}
+    .filters{order:2;position:static;padding-top:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+    #m-list{order:3}
+  }
+  @media (max-width:640px){
+    body,.page-content p{font-size:16px}
+    .wrap{padding-left:18px;padding-right:18px}
+    .masthead-in{min-height:60px}
+    .brand{font-size:18px}
+    .nav{gap:4px 16px;font-size:16px}
+    .publication-item{flex-direction:column;align-items:flex-start}
+    .teaser-img{width:100%;max-width:240px}
+    details.mm-sec > summary{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <a class="brand" href="#home">Rishi Chaitanya Nalluri</a>
+    <nav class="nav" aria-label="Primary">
+      <a data-resume href="#" target="_blank" rel="noopener">CV</a>
+      <a href="#publications">Publications</a>
+      <a href="#models" data-nav="models">Models</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= ACADEMIC HOME VIEW ================= -->
+  <section id="view-home">
+    <div class="mm-layout">
+
+      <!-- LEFT STICKY SIDEBAR -->
+      <aside class="sidebar" aria-label="Profile">
+        <div class="author-avatar">
+          <img src="https://drive.google.com/thumbnail?id=1upsCVmGc6xQUR7Ey4oh0WgI3xlePQx1q&amp;sz=w1600" alt="Portrait of Rishi Chaitanya Sri Prasad Nalluri" referrerpolicy="no-referrer">
+        </div>
+        <div class="author-head">
+          <h1 class="author-name">Rishi Chaitanya Nalluri</h1>
+          <div class="author-bio">
+            <p>M.S. in AI @ Penn State</p>
+          </div>
+        </div>
+        <div class="author-urls-wrap">
+          <button class="follow-btn" id="follow-toggle" type="button" aria-expanded="false">Follow</button>
+          <ul class="author-urls" id="author-urls">
+            <li>Greater Philadelphia, PA, USA</li>
+            <li><a href="mailto:rishichaitanya888@gmail.com">Email</a></li>
+            <li><a href="https://openreview.net/profile?id=%7ERishi_Chaitanya_Sri_Prasad_Nalluri1" target="_blank" rel="noopener">OpenReview</a></li>
+            <li><a href="https://in.linkedin.com/in/rishichaitanya" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/Rishichaitanya-Nalluri" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="#models">Models</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN COLUMN -->
+      <article class="page-content">
+        <p>Hi, I'm Rishi! I'm a Masters student in Artificial Intelligence at Pennsylvania State University (GPA 4.00/4.00), where I work as a Graduate Research Assistant coadvised by <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> and <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. My research spans logarithmic optimization for deep learning and monocular 3D motion representation for clinical motor analysis. I also serve as a peer reviewer for ICLR (2025, 2026), NeurIPS (2026), and ICML (2027, upcoming), having reviewed ~10 papers across machine learning, deep learning, and large language models.</p>
+
+        <p>My independent research focuses on logarithmic scaling applied across training systems—from activation functions (<a href="#loglu-pytorch">LogLU</a>) to optimizers (<a href="#zengrad-pytorch">ZenGrad</a>)—which I released as open-source <a href="#models">PyPI packages</a> for both PyTorch and TensorFlow. I am currently open to Summer 2027 internships in ML/Deep Learning Research and AI/LLM Engineering.</p>
+
+        <div class="motivation-box">
+          Neural networks learn remarkably well, yet the mathematics explaining why is still being written. I am drawn to that gap: studying how gradients flow, why training stays stable or falls apart, and building new formulations from first principles—from the math all the way to working implementations.
+        </div>
+
+        <p>You can reach me at <a href="mailto:rishichaitanya888@gmail.com">rishichaitanya888@gmail.com</a>. I'd love to hear from you!</p>
+
+        <!-- NEWS + INTERACTIVE 3D OPTIMIZER VISUAL -->
+        <h2 class="section-title">News</h2>
+        <div class="news-grid">
+          <div class="scroll-box" aria-label="News">
+            <ul>
+              <li>[Nov '26] Started as a Graduate Research Assistant at Penn State, working on monocular 3D motion representation for Parkinson's disease motor analysis (targeting IEEE JBHI).</li>
+              <li>[Aug '26] Started my Masters in Artificial Intelligence at Pennsylvania State University.</li>
+              <li>[May '26] Launched large-scale benchmarking for <em>Gradients through Logarithmic Scaling Formulations</em> (ZenGrad) across vision, detection, segmentation, and LLMs (targeting ICML 2027).</li>
+              <li>[2026] Serving as a peer reviewer for ICLR 2026, NeurIPS 2026, and upcoming ICML 2027.</li>
+              <li>[2025] Released 4 open-source <a href="#models">PyPI packages</a> for LogLU and ZenGrad across PyTorch and TensorFlow.</li>
+              <li>[Sep '24] Began serving as a peer reviewer for ICLR 2025.</li>
+              <li>[Feb '24] 15-minute oral presentation at ICMLC 2024 in Shenzhen, China.</li>
+              <li>[Dec '22] Poster &amp; flash talk on ML for bio-oil prediction at BSBB 2022, IIT Guwahati.</li>
+            </ul>
+            <div class="scroll-fade"></div>
+          </div>
+
+          <div class="stage-card" id="stage">
+            <canvas id="hero-canvas" role="img" aria-label="Three optimizers descending a three-dimensional loss surface. Drag to rotate."></canvas>
+            <div class="hud" id="hud">
+              <div class="r" style="--c:var(--muted)"><i class="sw"></i>SGD + momentum<b id="l-sgd">0.0000</b></div>
+              <div class="r" style="--c:var(--heading)"><i class="sw"></i>Adam<b id="l-adam">0.0000</b></div>
+              <div class="r" style="--c:var(--accent)"><i class="sw"></i>ZenGrad (Proposed)<b id="l-zen">0.0000</b></div>
+              <div class="n">step <span id="l-step">000</span> · toy loss surface · drag to rotate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PUBLICATIONS -->
+        <details id="publications" class="mm-sec" open>
+          <summary>
+            <span class="sum-left"><span class="sum-caret" aria-hidden="true"></span><h2>Publications</h2></span>
+            <div class="pub-toggle-wrap" onclick="event.stopPropagation()">
+              <label for="selectedPublicationsToggle" id="lbl-all">All</label>
+              <button id="selectedPublicationsToggle" class="toggle-btn" type="button" aria-pressed="false" aria-label="Toggle selected publications">
+                <span class="toggle-thumb"></span>
+              </button>
+              <label for="selectedPublicationsToggle" id="lbl-sel">Selected Publications</label>
+            </div>
+          </summary>
+
+          <div class="pub-box">
+            <ul class="pub-list" id="pub-list">
+              <li class="selected-publication">
+                <div class="publication-item">
+                  <div class="teaser-img">
+                    <img src="https://drive.google.com/thumbnail?id=1mJQg7iMQQ4mmoqapr_FA8XbORNhfnMYl&amp;sz=w1200" alt="Gradients through logarithmic scaling: LogLU and ZenGrad flowchart" referrerpolicy="no-referrer">
+                  </div>
+                  <div class="publication-details">
+                    <div class="pub-title">Gradients through Logarithmic Scaling Formulations</div>
+                    <div class="pub-authors"><strong>Rishi Chaitanya Sri Prasad Nalluri</strong>, Poorni Murumuri</div>
+                    <div class="pub-venue">Ongoing, Targeting ICML 2027 (May 2026 – Present)</div>
+                    <div class="pub-badges">
+                      <span>[<button type="button" data-abs aria-expanded="false">Details</button>]</span>
+                      <span>[<a href="#loglu-pytorch">LogLU</a>]</span>
+                      <span>[<a href="#zengrad-pytorch">ZenGrad</a>]</span>
+                      <span>[<a href="https://github.com/Rishichaitanya-Nalluri" target="_blank" rel="noopener">Code</a>]</span>
+                    </div>
+                    <div class="abs" hidden>
+                      <p>Built into the optimizer update rule, logarithmic scaling keeps gradients in a healthy range throughout training—damping oversized gradients while preserving small ones—with theoretical convergence guarantees across vision, language, and downstream tasks.</p>
+                      <ul>
+                        <li><strong>ImageNet-1K &amp; ImageNet-R:</strong> On ResNet-18 (from scratch), ZenGrad improved Top-1 by 0.47% over AdamW (up to 3.09% over Muon) and ImageNet-R by 1.33% over AdamW (up to 9.22% over AdaBelief). On fine-tuned DeiT-S/16, best on Top-1 and ImageNet-R (+0.34% over AdamW, up to +0.56% over Muon).</li>
+                        <li><strong>Language Models:</strong> Evaluated on a Llama-style 60M decoder (C4), QLoRA fine-tuning of Qwen 7–8B, and RoBERTa-base/large fine-tuning (Alpaca &amp; Tulu-3 subset).</li>
+                        <li><strong>Detection &amp; Segmentation:</strong> On PASCAL VOC (Faster R-CNN), AP<sub>50</sub> rose 0.74% over AdamW (up to 1.70% over AdaBelief) and AP<sub>75</sub> rose 1.51% over AdamW (up to 2.00% over Lion). On UperNet (ResNet-50), mAcc rose 1.62–1.91% over every baseline.</li>
+                        <li><strong>Monitoring:</strong> Integrated Weights &amp; Biases (Wandb) for live tracking of GPU metrics (memory, utilization, bandwidth) and training curves.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="selected-publication">
+                <div class="publication-item">
+                  <div class="teaser-img soft">
+                    <svg viewBox="0 0 280 210" role="img" aria-label="Multi-view Teacher to Monocular Student 3D Estimation pipeline">
+                      <rect x="12" y="28" width="76" height="44" rx="7" fill="none" stroke="var(--heading)" stroke-width="1.5"/>
+                      <text x="50" y="47" text-anchor="middle">2D Body</text>
+                      <text x="50" y="61" text-anchor="middle">RTMW / DINO</text>
+                      <rect x="102" y="28" width="76" height="44" rx="7" fill="var(--accent)" fill-opacity=".10" stroke="var(--accent)" stroke-width="1.7"/>
+                      <text x="140" y="47" text-anchor="middle" style="fill:var(--accent)">Multi-view</text>
+                      <text x="140" y="61" text-anchor="middle" style="fill:var(--accent)">Teacher</text>
+                      <rect x="192" y="28" width="76" height="44" rx="7" fill="none" stroke="var(--heading)" stroke-width="1.5"/>
+                      <text x="230" y="47" text-anchor="middle">Monocular</text>
+                      <text x="230" y="61" text-anchor="middle">3D Student</text>
+                      <path d="M88 50 L102 50 M178 50 L192 50" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+                      <rect x="34" y="102" width="212" height="54" rx="7" fill="none" stroke="var(--border)" stroke-width="1.4" stroke-dasharray="3 3"/>
+                      <text x="140" y="124" text-anchor="middle">Weighted Triangulation + MHR Fit</text>
+                      <text x="140" y="142" text-anchor="middle">SAM 3D Body (DINOv3 ViT-L)</text>
+                      <text x="140" y="192" text-anchor="middle">TULIP &amp; PD4T · F1 +24.3% (2D)</text>
+                    </svg>
+                  </div>
+                  <div class="publication-details">
+                    <div class="pub-title">Monocular 3D Motion Representation for Parkinson's Disease Motor Analysis</div>
+                    <div class="pub-authors"><strong>Rishi Chaitanya Sri Prasad Nalluri</strong> (Advisors: <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a>, <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>)</div>
+                    <div class="pub-venue">Graduate Research Assistant, Pennsylvania State University — Ongoing, Targeting IEEE JBHI (Nov 2026 – Present)</div>
+                    <div class="pub-badges">
+                      <span>[<button type="button" data-abs aria-expanded="false">Details</button>]</span>
+                    </div>
+                    <div class="abs" hidden>
+                      <p>Built a geometric multi-view teacher that fuses confidence-weighted triangulation, per-joint reliability weights, and MHR body-model fitting into pseudo-3D targets to supervise a SAM 3D Body student (frozen DINOv3 ViT-L backbone) via knowledge distillation with a three-part loss: reliability-weighted Huber distillation, reprojection through the student's predicted camera, and a task-signal loss preserving clinical signals such as thumb-index aperture.</p>
+                      <p>Represents motion as root-centered joints normalized by one body scale per clip so amplitude decrement across repetitions is preserved. A single model serves all tasks without task-specific heads or per-video optimization, evaluated on participant-grouped splits on TULIP and external tests on PD4T—improving F1 from 0.37 to 0.46 (+24.3%) for 2D motion analysis and from 0.69 to 0.72 (+4.3%) for 3D modeling over the baseline.</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- PRESENTATIONS & AWARDS -->
+        <details id="presentations" class="mm-sec">
+          <summary>
+            <span class="sum-left"><span class="sum-caret" aria-hidden="true"></span><h2>Presentations &amp; Awards</h2></span>
+          </summary>
+          <div class="mm-box">
+            <ul>
+              <li><strong>ICMLC 2024</strong> (Shenzhen, China, Feb 2024): 15-minute oral presentation; achievement certificate and INR 77,000 travel grant. <a href="https://drive.google.com/file/d/1AZ3HA2xTCztiJyy_RjZoN22iXYnPSBmL/view" target="_blank" rel="noopener">[Certificate]</a></li>
+              <li><strong>BSBB 2022</strong> (IIT Guwahati, Dec 2022): Poster and flash talk on ML for bio-oil prediction; INR 22,000 travel grant. <a href="https://drive.google.com/file/d/1v60COYyBU4XSlDTuQwKztiJyy_RjZoN22iXYnPSBmL/view" target="_blank" rel="noopener">[Certificate]</a></li>
+              <li><strong>Supervised Machine Learning: Regression and Classification</strong>, Stanford University (2022). <a href="https://drive.google.com/file/d/1HV1QJLQBNzjBIxRNltceGNWbxMlM8Us3/view" target="_blank" rel="noopener">[Certificate]</a></li>
+              <li><strong>WEBMOBDEVTHON Hackathon</strong> (2022): 1st Runner-up. <a href="https://drive.google.com/file/d/1eo1O-QRipfAcb995K3zD-ndSpuv7xCIx/view" target="_blank" rel="noopener">[Certificate]</a></li>
+              <li><strong>SMACATHON</strong> (2021): Winner, smart-city transportation concept. <a href="https://drive.google.com/file/d/1pT8B9endq5zzjeYUlJMQawnKddGY2-Zi/view" target="_blank" rel="noopener">[Certificate]</a></li>
+              <li><strong>PRODEVTHON Hackathon</strong> (2021): Built a payments and utilities app. <a href="https://drive.google.com/file/d/1XcX_bBKCCLFzyPLmPxw0yFEhdfrA3sRd/view" target="_blank" rel="noopener">[Certificate]</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- PATENTS -->
+        <details id="patents" class="mm-sec">
+          <summary>
+            <span class="sum-left"><span class="sum-caret" aria-hidden="true"></span><h2>Patents</h2></span>
+          </summary>
+          <div class="mm-box">
+            <ul>
+              <li><span class="tag ok">Granted</span><strong>Performance Evaluation of an Activation Function for Training Deep Neural Networks</strong> <span class="sub">R. C. S. P. Nalluri, P. Ganeshan, K. Rajendran · Indian Patent App. 202341087256 · <a href="https://drive.google.com/file/d/1K-GK-eH_1PbKYaLPEAgKEvIjBK9CwFFx/view?usp=sharing" target="_blank" rel="noopener">[View]</a></span></li>
+              <li><span class="tag ok">Granted</span><strong>Prediction of Bio-oil Production via a Hydrothermal Liquefaction Process</strong> <span class="sub">R. C. S. P. Nalluri, R. S. Rayapati, I. Revanth, K. Maddi, P. Ganeshan, K. Rajendran · Indian Patent App. 202241056535 · <a href="https://drive.google.com/file/d/1BG1XFvl4HhJesY0lbEPlt9MBXqpovO_J/view" target="_blank" rel="noopener">[View]</a></span></li>
+              <li><span class="tag">Published</span><strong>A Computer-Implemented System for Predicting Drug-Target Interactions</strong> <span class="sub">Poorni Murumuri, R. C. S. P. Nalluri, A. Dilip Kumar, S. Mallavalli · Indian Patent App. 202541054965 · <a href="https://drive.google.com/file/d/1VEmGUDSkKOAgpRolHSY-1_lFAQiip1Id/view" target="_blank" rel="noopener">[View]</a></span></li>
+              <li><span class="tag">Published</span><strong>A Forecasting Model for Biogas Production</strong> <span class="sub">R. C. S. P. Nalluri, P. Ganeshan, K. Rajendran · Indian Patent App. 202341074196 · <a href="https://drive.google.com/file/d/19rznmvoyybJpw0h_3cIzKhSuzm0LyiYl/view" target="_blank" rel="noopener">[View]</a></span></li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- EXPERIENCE & EDUCATION -->
+        <details id="experience" class="mm-sec">
+          <summary>
+            <span class="sum-left"><span class="sum-caret" aria-hidden="true"></span><h2>Experience &amp; Education</h2></span>
+          </summary>
+          <div class="mm-box">
+            <ul>
+              <li>
+                <strong>Graduate Research Assistant</strong>, Pennsylvania State University (Nov 2026 – Present)
+                <span class="sub">Greater Philadelphia, PA · Advisors: <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> &amp; <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. Building a monocular 3D motion representation for Parkinson's disease motor analysis via geometric teacher and SAM 3D Body student distillation, and testing ZenGrad across vision models, LLMs, and other architectures.</span>
+              </li>
+              <li>
+                <strong>Reviewer — Top-Tier A* AI Conferences</strong>, ICLR 2025, 2026; NeurIPS 2026; ICML 2027 (upcoming) (Sep 2024 – Present)
+                <span class="sub">Reviewed ~10 research papers spanning machine learning, deep learning, and LLMs, delivering detailed technical feedback to authors.</span>
+              </li>
+              <li>
+                <strong>Masters in Artificial Intelligence</strong>, Pennsylvania State University (Aug 2026 – Dec 2027 expected)
+                <span class="sub">Greater Philadelphia, PA, USA · GPA 4.00/4.00</span>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= MODELS VIEW ================= -->
+  <section id="view-models" hidden>
+    <div class="mlayout">
+      <aside class="filters" aria-label="Filters">
+        <div class="fg" id="f-fw">
+          <h3>Framework</h3>
+          <label><input type="radio" name="fw" value="all" checked> All <span class="c">4</span></label>
+          <label><input type="radio" name="fw" value="pytorch"> PyTorch <span class="c">2</span></label>
+          <label><input type="radio" name="fw" value="tensorflow"> TensorFlow <span class="c">2</span></label>
+        </div>
+        <div class="fg" id="f-type">
+          <h3>Type</h3>
+          <label><input type="checkbox" value="activation"> Activation <span class="c">2</span></label>
+          <label><input type="checkbox" value="optimizer"> Optimizer <span class="c">2</span></label>
+        </div>
+        <div class="fg">
+          <h3>License</h3>
+          <label><input type="checkbox" checked disabled> Apache 2.0 <span class="c">4</span></label>
+        </div>
+      </aside>
+      <div class="mmain">
+        <div class="mhead">
+          <h1>Models</h1>
+          <input class="search" id="m-search" type="search" placeholder="Search 4 models" aria-label="Search models" autocomplete="off">
+          <p class="count" id="m-count"></p>
+        </div>
+        <div id="m-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PACKAGE DETAIL VIEW ================= -->
+  <section id="view-pkg" hidden></section>
+
+</main>
+
+<footer class="page-footer">
+  <div class="wrap foot-in">
+    <span>&copy; 2026 Rishi Chaitanya Sri Prasad Nalluri</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#home">Home</a>
+      <a href="#models">Models</a>
+      <a data-resume href="#" target="_blank" rel="noopener">CV</a>
+      <a href="https://github.com/Rishichaitanya-Nalluri" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://in.linkedin.com/in/rishichaitanya" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://openreview.net/profile?id=%7ERishi_Chaitanya_Sri_Prasad_Nalluri1" target="_blank" rel="noopener">OpenReview</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ================= PACKAGE SOURCE & USAGE SNIPPETS ================= -->
+<script type="text/plain" id="src-loglu-pytorch">
+import torch
+import torch.nn as nn
+from torch.autograd import Function
+
+class LogLUFunction(Function):
+    @staticmethod
+    def forward(ctx, input):
+        epsilon = 1e-8
+        ctx.save_for_backward(input)
+        # We clip input to avoid log(0) for x = 1
+        input_clipped = torch.clamp(input, max=1.0 - 1e-8)
+        output = torch.where(input > 0, input, -torch.log(1 - input_clipped))
+        return output
+
+    @staticmethod
+    def backward(ctx, grad_output):
+        (input,) = ctx.saved_tensors
+        # Avoid division by zero
+        input_clipped = torch.clamp(input, max=1.0 - 1e-8)
+        grad_input = torch.where(input > 0, torch.ones_like(input), 1.0 / (1.0 - input_clipped))
+        return grad_output * grad_input
+
+class LogLU(nn.Module):
+    def __init__(self):
+        super(LogLU, self).__init__()
+
+    def forward(self, input):
+        return LogLUFunction.apply(input)
+</script>
+<script type="text/plain" id="src-loglu-tensorflow">
+import tensorflow as tf
+
+class LogLU(tf.keras.layers.Layer):
+    def __init__(self, **kwargs):
+        super(LogLU, self).__init__(**kwargs)
+
+    def call(self, inputs):
+        return self.loglu_activation(inputs)
+
+    @tf.custom_gradient
+    def loglu_activation(self, inputs):
+        epsilon = 1e-8
+        inputs_clipped = tf.clip_by_value(
+            inputs,
+            tf.cast(float('-inf'), inputs.dtype),
+            tf.cast(1.0 - epsilon, inputs.dtype)
+        )
+
+        outputs = tf.where(
+            inputs > 0,
+            inputs,
+            -tf.math.log(1.0 - inputs_clipped)
+        )
+
+        def grad(dy):
+            grad_inputs = tf.where(
+                inputs > 0,
+                tf.ones_like(inputs),
+                1.0 / (1.0 - inputs_clipped)
+            )
+            return dy * grad_inputs
+
+        return outputs, grad
+
+    def get_config(self):
+        config = super(LogLU, self).get_config()
+        return config
+</script>
+<script type="text/plain" id="src-zengrad-pytorch">
+import torch
+from torch.optim import Optimizer
+
+
+class ZenGrad(Optimizer):
+    """ZenGrad with Nesterov momentum only:
+        A_t   = A_{t-1} + g_t^2
+        v_t   = mu * v_{t-1} + g_t
+        lr_t  = lr / (log(A_t + 1) + eps)
+        p    <- p * (1 - lr * wd) - lr_t * (g_t + mu * v_t)
+    """
+
+    def __init__(self, params, lr=0.1, initial_accumulator_value=1.718281828,
+                 weight_decay=5e-4, epsilon=1e-8, momentum=0.9):
+        if lr <= 0.0:
+            raise ValueError(f"Invalid learning rate: {lr}")
+        if initial_accumulator_value < 0.0:
+            raise ValueError(f"Invalid accumulator value: {initial_accumulator_value}")
+        if weight_decay < 0.0:
+            raise ValueError(f"Invalid weight decay: {weight_decay}")
+        if epsilon <= 0.0:
+            raise ValueError(f"Invalid epsilon value: {epsilon}")
+        if momentum <= 0.0 or momentum >= 1.0:
+            raise ValueError(
+                f"Invalid momentum value: {momentum} (Nesterov requires 0 < momentum < 1)"
+            )
+
+        defaults = dict(
+            lr=lr,
+            initial_accumulator_value=initial_accumulator_value,
+            weight_decay=weight_decay,
+            epsilon=epsilon,
+            momentum=momentum,
+        )
+        super().__init__(params, defaults)
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        loss = None
+        if closure is not None:
+            with torch.enable_grad():
+                loss = closure()
+
+        for group in self.param_groups:
+            lr = group['lr']
+            acc_init = group['initial_accumulator_value']
+            weight_decay = group['weight_decay']
+            epsilon = group['epsilon']
+            momentum = group['momentum']
+
+            for p in group['params']:
+                if p.grad is None:
+                    continue
+
+                grad = p.grad
+                if grad.is_sparse:
+                    raise RuntimeError("ZenGrad does not support sparse gradients")
+
+                state = self.state[p]
+
+                # State initialization
+                if 'accumulator' not in state:
+                    state['accumulator'] = torch.full_like(p, acc_init)
+                if 'momentum_buffer' not in state:
+                    state['momentum_buffer'] = torch.zeros_like(p)
+
+                accumulator = state['accumulator']
+                buf = state['momentum_buffer']
+
+                # Accumulate squared gradients
+                accumulator.add_(grad.pow(2))
+
+                # Decoupled weight decay
+                if weight_decay != 0:
+                    p.mul_(1 - lr * weight_decay)
+
+                # Effective learning rate
+                effective_lr = lr / (torch.log1p(accumulator) + epsilon)
+
+                # Nesterov momentum: v_t = mu * v_{t-1} + g_t ; step uses g_t + mu * v_t
+                buf.mul_(momentum).add_(grad)
+                p.addcmul_(grad + momentum * buf, -effective_lr)
+
+        return loss
+</script>
+<script type="text/plain" id="src-zengrad-tensorflow">
+import tensorflow as tf
+import keras
+
+"""ZenGrad optimizer for TensorFlow / Keras 3 (TF >= 2.16).
+
+    A_t   = A_{t-1} + g_t^2
+    v_t   = mu * v_{t-1} + g_t
+    lr_t  = lr / (log(A_t + 1) + eps)
+    p    <- p * (1 - lr * wd) - lr_t * (g_t + mu * v_t)     (Nesterov momentum only)
+
+Weight decay is decoupled and handled by the Keras base class
+(variable *= 1 - lr * weight_decay), exactly as in the PyTorch version.
+"""
+
+@keras.saving.register_keras_serializable(package="zengrad")
+class ZenGrad(keras.optimizers.Optimizer):
+    def __init__(
+        self,
+        learning_rate=0.1,
+        initial_accumulator_value=1.718281828,
+        weight_decay=5e-4,
+        epsilon=1e-8,
+        momentum=0.9,
+        name="ZenGrad",
+        **kwargs,
+    ):
+        if initial_accumulator_value < 0.0:
+            raise ValueError(f"Invalid accumulator value: {initial_accumulator_value}")
+        if weight_decay is not None and weight_decay < 0.0:
+            raise ValueError(f"Invalid weight decay: {weight_decay}")
+        if epsilon <= 0.0:
+            raise ValueError(f"Invalid epsilon value: {epsilon}")
+        if momentum <= 0.0 or momentum >= 1.0:
+            raise ValueError(
+                f"Invalid momentum value: {momentum} (Nesterov momentum requires 0 < momentum < 1)"
+            )
+
+        super().__init__(
+            learning_rate=learning_rate,
+            weight_decay=weight_decay,
+            name=name,
+            **kwargs,
+        )
+        self.initial_accumulator_value = initial_accumulator_value
+        self.epsilon = epsilon
+        self.momentum = momentum
+
+    def build(self, var_list):
+        if self.built:
+            return
+        super().build(var_list)
+        self._accumulators = [
+            self.add_variable_from_reference(
+                reference_variable=v,
+                name="accumulator",
+                initializer=keras.initializers.Constant(self.initial_accumulator_value),
+            )
+            for v in var_list
+        ]
+        self._momentum_buffers = [
+            self.add_variable_from_reference(
+                reference_variable=v,
+                name="momentum_buffer",
+                initializer="zeros",
+            )
+            for v in var_list
+        ]
+
+    def update_step(self, gradient, variable, learning_rate):
+        lr = tf.cast(learning_rate, variable.dtype)
+        grad = tf.cast(gradient, variable.dtype)
+        idx = self._get_variable_index(variable)
+
+        # Accumulate squared gradients
+        acc = self._accumulators[idx]
+        acc.assign_add(tf.square(grad))
+
+        # Effective (per-element) learning rate
+        eps = tf.cast(self.epsilon, variable.dtype)
+        effective_lr = lr / (tf.math.log1p(acc) + eps)
+
+        # Nesterov momentum: v_t = mu * v_{t-1} + g_t ; step uses g_t + mu * v_t
+        mu = tf.cast(self.momentum, variable.dtype)
+        buf = self._momentum_buffers[idx]
+        buf.assign(buf * mu + grad)
+        update = grad + mu * buf
+
+        variable.assign_sub(effective_lr * update)
+
+    def get_config(self):
+        config = super().get_config()
+        config.update(
+            {
+                "initial_accumulator_value": self.initial_accumulator_value,
+                "epsilon": self.epsilon,
+                "momentum": self.momentum,
+            }
+        )
+        return config
+</script>
+<script type="text/plain" id="use-loglu-pytorch">
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from loglu_pytorch import LogLU
+
+
+class MyModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.fc1 = nn.Linear(784, 128)
+        self.loglu = LogLU()  # use it like any other activation module
+        self.fc2 = nn.Linear(128, 10)
+
+    def forward(self, x):
+        x = self.fc1(x)
+        x = self.loglu(x)
+        x = self.fc2(x)
+        return F.softmax(x, dim=1)
+
+
+model = MyModel()
+
+# Optional model summary (pip install torchsummary)
+from torchsummary import summary
+summary(model, input_size=(1, 784))
+</script>
+<script type="text/plain" id="use-loglu-tensorflow">
+import tensorflow as tf
+from loglu_tensorflow import LogLU
+
+# Define a model
+model = tf.keras.models.Sequential([
+    tf.keras.layers.Input(shape=(784,)),
+    tf.keras.layers.Dense(128),
+    LogLU(),  # Apply the LogLU activation function
+    tf.keras.layers.Dense(10, activation="softmax")
+])
+
+# Compile the model
+model.compile(
+    optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+# Display the model architecture
+model.summary()
+</script>
+<script type="text/plain" id="use-zengrad-pytorch">
+import torch
+import torch.nn as nn
+from zengrad_pytorch import ZenGrad  # Custom optimizer
+
+# Define the model
+class SimpleModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.fc = nn.Linear(10, 2)
+
+    def forward(self, x):
+        return self.fc(x)
+
+# Instantiate the model
+model = SimpleModel()
+
+# Define loss function
+criterion = nn.CrossEntropyLoss()
+
+# Instantiate optimizer
+optimizer = ZenGrad(
+    model.parameters(),
+    lr=0.01,
+    weight_decay=1e-4,
+    momentum=0.9,
+    epsilon=1e-8,
+)
+
+# One training step
+x = torch.randn(32, 10)
+y = torch.randint(0, 2, (32,))
+
+optimizer.zero_grad()
+loss = criterion(model(x), y)
+loss.backward()
+optimizer.step()
+</script>
+<script type="text/plain" id="use-zengrad-tensorflow">
+import tensorflow as tf
+from zengrad_tensorflow import ZenGrad  # Import the ZenGrad optimizer
+
+# Define your preferred model architecture here (CNN, ResNet, LSTM, Transformer, ...)
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(784,)),
+    tf.keras.layers.Dense(128, activation="relu"),
+    tf.keras.layers.Dense(10, activation="softmax"),
+])
+
+# Compile your model using ZenGrad
+model.compile(
+    optimizer=ZenGrad(
+        learning_rate=0.01,
+        weight_decay=1e-4,
+        momentum=0.9,
+        epsilon=1e-8,
+    ),
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"],
+)
+</script>
+
+<script>
+(function () {
+  'use strict';
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Native PDF hosted in your GitHub Pages repo at assets/pdfs/CV.pdf */
+  var RESUME_URL = '/assets/pdfs/CV.pdf';
+  $$('[data-resume]').forEach(function (a) { a.setAttribute('href', RESUME_URL); });
+
+  /* Mobile sidebar "Follow" button */
+  var followBtn = $('#follow-toggle'), authorUrls = $('#author-urls');
+  if (followBtn && authorUrls) {
+    followBtn.addEventListener('click', function () {
+      var open = authorUrls.classList.toggle('open');
+      followBtn.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  /* Selected Publications Toggle */
+  (function () {
+    var btn = $('#selectedPublicationsToggle');
+    var list = $('#pub-list');
+    if (!btn || !list) return;
+    var isSelected = false;
+    function apply() {
+      btn.classList.toggle('on', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+      $$('li', list).forEach(function (li) {
+        li.hidden = isSelected && !li.classList.contains('selected-publication');
+      });
+    }
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      isSelected = !isSelected;
+      apply();
+    });
+    $('#lbl-all').addEventListener('click', function (e) { e.preventDefault(); isSelected = false; apply(); });
+    $('#lbl-sel').addEventListener('click', function (e) { e.preventDefault(); isSelected = true; apply(); });
+    apply();
+  })();
+
+  /* Details / Abstract toggle */
+  document.addEventListener('click', function (e) {
+    var ab = e.target.closest('[data-abs]');
+    if (!ab) return;
+    var box = ab.closest('.publication-details').querySelector('.abs');
+    if (!box) return;
+    box.hidden = !box.hidden;
+    ab.setAttribute('aria-expanded', String(!box.hidden));
+  });
+
+  /* ================= MODELS & PACKAGE VIEWS ================= */
+  var GH = 'https://github.com/Rishichaitanya-Nalluri/';
+  var PYPI = 'https://pypi.org/project/';
+  var FAM = {
+    loglu: { name: 'LogLU', type: 'activation', typeLabel: 'Activation function', role: 'Developer and publisher',
+             short: 'A logarithmic activation function for improved gradient behavior and training stability.' },
+    zengrad: { name: 'ZenGrad', type: 'optimizer', typeLabel: 'Optimizer', role: 'Co-developer and maintainer',
+               short: 'An optimizer with logarithmic scaling for stable, efficient training.' }
+  };
+  var PK = {
+    'loglu-pytorch': { fam: 'loglu', fw: 'pytorch', fwl: 'PyTorch', imp: 'from loglu_pytorch import LogLU', req: 'PyTorch' },
+    'loglu-tensorflow': { fam: 'loglu', fw: 'tensorflow', fwl: 'TensorFlow', imp: 'from loglu_tensorflow import LogLU', req: 'TensorFlow, Keras' },
+    'zengrad-pytorch': { fam: 'zengrad', fw: 'pytorch', fwl: 'PyTorch', imp: 'from zengrad_pytorch import ZenGrad', req: 'PyTorch' },
+    'zengrad-tensorflow': { fam: 'zengrad', fw: 'tensorflow', fwl: 'TensorFlow', imp: 'from zengrad_tensorflow import ZenGrad', req: 'TensorFlow 2.16+, Keras 3' }
+  };
+  var IDS = Object.keys(PK);
+  var VIEWS = ['home', 'models'];
+
+  var ICON = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6A1.6 1.6 0 0 0 2 3.1v5.3A1.6 1.6 0 0 0 3.6 10h.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+  function copyBtn(text, label) {
+    return '<button class="copy" type="button" data-copy="' + encodeURIComponent(text) + '" aria-label="' + (label || 'Copy') + '">' + ICON + '<span>Copy</span></button>';
+  }
+  function raw(id) {
+    var el = document.getElementById(id);
+    return el ? el.textContent.replace(/^\n+|\n+$/g, '') : '';
+  }
+  function hl(code) {
+    var esc = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    var re = /("""[\s\S]*?"""|[fF]?"(?:\\.|[^"\\\n])*"|[fF]?'(?:\\.|[^'\\\n])*'|#[^\n]*)|(\b(?:import|from|class|def|return|if|for|in|not|is|None|True|False|with|raise|and|or|as|else|elif|continue|pass)\b)|(\b\d+(?:\.\d+)?(?:e-?\d+)?\b)|(@[A-Za-z_.]+)/g;
+    return esc.replace(re, function (m, s, k, n, d) {
+      if (s) return '<span class="' + (s.charAt(0) === '#' ? 'tc' : 'ts') + '">' + s + '</span>';
+      if (k) return '<span class="tk">' + k + '</span>';
+      if (n) return '<span class="tn">' + n + '</span>';
+      return '<span class="tk">' + d + '</span>';
+    });
+  }
+  function codeBlock(label, text) {
+    return '<div class="code"><div class="code-h"><span>' + label + '</span>' + copyBtn(text, 'Copy code') + '</div><pre><code>' + hl(text) + '</code></pre></div>';
+  }
+
+  function legacyCopy(t) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]');
+    if (!b) return;
+    e.preventDefault();
+    var t = decodeURIComponent(b.getAttribute('data-copy'));
+    var span = b.querySelector('span');
+    var done = function (ok) {
+      if (!span) return;
+      span.textContent = ok ? 'Copied' : 'Select and copy';
+      setTimeout(function () { span.textContent = 'Copy'; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(legacyCopy(t)); });
+    } else { done(legacyCopy(t)); }
+  });
+
+  function chartLoglu() {
+    var W = 560, H = 300, l = 40, r = 14, t = 14, b = 34;
+    var x0 = -5, x1 = 3, y0 = -2.2, y1 = 3.4;
+    var sx = function (x) { return l + (x - x0) / (x1 - x0) * (W - l - r); };
+    var sy = function (y) { return t + (y1 - y) / (y1 - y0) * (H - t - b); };
+    var f = function (x) { return x > 0 ? x : -Math.log(1 - x); };
+    var d = function (x) { return x > 0 ? 1 : 1 / (1 - x); };
+    var relu = function (x) { return x > 0 ? x : 0; };
+    function path(fn) {
+      var s = '';
+      for (var i = 0; i <= 160; i++) { var x = x0 + (x1 - x0) * i / 160; s += (i ? 'L' : 'M') + sx(x).toFixed(1) + ' ' + sy(fn(x)).toFixed(1); }
+      return s;
+    }
+    var g = '';
+    [-4, -2, 0, 2].forEach(function (x) { g += '<line class="gl" x1="' + sx(x) + '" x2="' + sx(x) + '" y1="' + t + '" y2="' + (H - b) + '"/><text class="ax" x="' + sx(x) + '" y="' + (H - b + 16) + '" text-anchor="middle">' + x + '</text>'; });
+    [-2, -1, 0, 1, 2, 3].forEach(function (y) { g += '<line class="gl" x1="' + l + '" x2="' + (W - r) + '" y1="' + sy(y) + '" y2="' + sy(y) + '"/><text class="ax" x="' + (l - 8) + '" y="' + (sy(y) + 4) + '" text-anchor="end">' + y + '</text>'; });
+    g += '<line class="ab" x1="' + sx(0) + '" x2="' + sx(0) + '" y1="' + t + '" y2="' + (H - b) + '"/><line class="ab" x1="' + l + '" x2="' + (W - r) + '" y1="' + sy(0) + '" y2="' + sy(0) + '"/>';
+    var lg = function (y, label, stroke, dash) {
+      return '<line x1="' + (l + 14) + '" x2="' + (l + 40) + '" y1="' + y + '" y2="' + y + '" stroke="' + stroke + '" stroke-width="2" ' + (dash ? 'stroke-dasharray="4 4"' : '') + '/><text class="ax" x="' + (l + 48) + '" y="' + (y + 4) + '" style="fill:var(--heading)">' + label + '</text>';
+    };
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="LogLU value and derivative compared with ReLU">' + g +
+      '<path d="' + path(relu) + '" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 4"/>' +
+      '<path d="' + path(d) + '" fill="none" stroke="var(--accent)" stroke-width="2"/>' +
+      '<path d="' + path(f) + '" fill="none" stroke="var(--heading)" stroke-width="2"/>' +
+      lg(30, 'LogLU f(x)', 'var(--heading)') + lg(50, 'LogLU f′(x)', 'var(--accent)') + lg(70, 'ReLU', 'var(--muted)', true) +
+      '<text class="ax" x="' + ((l + W - r) / 2) + '" y="' + (H - 4) + '" text-anchor="middle">input x</text></svg>';
+  }
+
+  function overviewLoglu() {
+    return '<h2 id="s-overview">Overview</h2>' +
+      '<p>LogLU is the identity for positive inputs and a logarithmic curve for everything else. The two pieces meet at zero with the same value and the same slope, so the function and its first derivative are continuous.</p>' +
+      '<pre class="math">f(x)  =  x             if x &gt; 0\n         −ln(1 − x)    if x ≤ 0\n\nf′(x) =  1             if x &gt; 0\n         1 / (1 − x)   if x ≤ 0</pre>' +
+      '<p>On the negative side the derivative shrinks as 1/(1 − x). It stays positive and decays slowly instead of collapsing exponentially the way saturating activations do, so strongly negative pre-activations still pass gradient back through the layer.</p>' +
+      '<div class="chart">' + chartLoglu() + '</div>' +
+      '<p class="cap">Value and derivative computed from the formulas above. ReLU is shown for reference.</p>' +
+      '<h2 id="s-behavior">Behavior</h2>' +
+      '<ul><li>Elementwise, with no learnable parameters. Output shape equals input shape.</li>' +
+      '<li>Input is clipped to <code class="i">1 − 1e-8</code> before the logarithm, so the argument of the log never reaches zero.</li>' +
+      '<li>Backward pass is written out explicitly rather than left to autodiff.</li></ul>';
+  }
+  function overviewZen() {
+    var rows = [
+      ['lr / learning_rate', '0.1', 'Base learning rate. Must be greater than 0.'],
+      ['initial_accumulator_value', '1.718281828', 'Starting value of the squared-gradient accumulator A. Must be 0 or more. The default is e − 1.'],
+      ['weight_decay', '5e-4', 'Decoupled weight decay, applied as p ← p · (1 − lr · wd). Must be 0 or more.'],
+      ['epsilon', '1e-8', 'Added to ln(A + 1) in the denominator. Must be greater than 0.'],
+      ['momentum', '0.9', 'Nesterov momentum μ. Must satisfy 0 < μ < 1.']
+    ];
+    var tb = rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td class="d">' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('');
+    return '<h2 id="s-overview">Overview</h2>' +
+      '<p>ZenGrad adapts the step size for every parameter from a running sum of squared gradients, as Adagrad does, but scales it by 1/ln(A + 1) instead of 1/√A. The logarithm grows more slowly, so the learning rate decays more gently as training goes on. Nesterov momentum and decoupled weight decay are built in.</p>' +
+      '<pre class="math">A_t   = A_{t−1} + g_t²\nv_t   = μ · v_{t−1} + g_t\nlr_t  = lr / (ln(A_t + 1) + ε)\np    ← p · (1 − lr · wd) − lr_t · (g_t + μ · v_t)</pre>' +
+      '<p>The default initial accumulator value is e − 1, so ln(A + 1) starts at exactly 1 and the first update uses the base learning rate unchanged.</p>' +
+      '<h2 id="s-params">Parameters</h2>' +
+      '<div class="tbl"><table><thead><tr><th>Name</th><th>Default</th><th>Description</th></tr></thead><tbody>' + tb + '</tbody></table></div>';
+  }
+  function notesZen(p) {
+    if (p.fw === 'pytorch') {
+      return '<ul><li>Subclass of <code class="i">torch.optim.Optimizer</code>. Per-parameter state holds the accumulator and the momentum buffer.</li>' +
+        '<li>Dense gradients only. Sparse gradients raise a <code class="i">RuntimeError</code>.</li>' +
+        '<li>Invalid arguments raise a <code class="i">ValueError</code> at construction.</li></ul>';
+    }
+    return '<ul><li>Keras 3 optimizer for TensorFlow 2.16 or newer, registered as serializable under the package name <code class="i">zengrad</code>.</li>' +
+      '<li>Weight decay is decoupled and handled by the Keras base class, matching the PyTorch version.</li>' +
+      '<li>Accumulators and momentum buffers are created per variable in <code class="i">build</code> and saved through <code class="i">get_config</code>.</li></ul>';
+  }
+  function renderPkg(id) {
+    var p = PK[id], f = FAM[p.fam];
+    var other = p.fam + '-' + (p.fw === 'pytorch' ? 'tensorflow' : 'pytorch');
+    var pip = 'pip install ' + id;
+    var overview = p.fam === 'loglu' ? overviewLoglu() : overviewZen();
+    var kind = p.fam === 'loglu' ? 'Layer' : 'Optimizer';
+    var jump = [['s-overview', 'Overview'], p.fam === 'zengrad' ? ['s-params', 'Parameters'] : ['s-behavior', 'Behavior'], ['s-usage', 'Usage'], ['s-source', 'Source code']];
+    return '<div class="crumb"><a href="#models">Models</a> / ' + id + '</div>' +
+      '<div class="pk-h"><h1>' + id + '</h1><p>' + f.short + '</p>' +
+      '<div class="meta"><span class="chip">' + p.fwl + '</span><span class="chip b">' + f.typeLabel.toLowerCase() + '</span><span class="chip n">apache-2.0</span></div>' +
+      '<div class="install"><span class="pr">$</span><code>' + pip + '</code>' + copyBtn(pip, 'Copy install command') + '</div>' +
+      '<div class="fwtabs" role="tablist" aria-label="Framework"><a class="' + (p.fw === 'pytorch' ? 'on' : '') + '" href="#' + p.fam + '-pytorch">PyTorch</a><a class="' + (p.fw === 'tensorflow' ? 'on' : '') + '" href="#' + p.fam + '-tensorflow">TensorFlow</a></div></div>' +
+      '<div class="detail"><div class="prose">' + overview +
+      (p.fam === 'zengrad' ? '<h2 id="s-notes">Notes</h2>' + notesZen(p) : '') +
+      '<h2 id="s-usage">Usage</h2><p>Install the package, import <code class="i">' + (p.fam === 'loglu' ? 'LogLU' : 'ZenGrad') + '</code> and use it as you would any built-in ' + (p.fam === 'loglu' ? 'activation' : 'optimizer') + '.</p>' +
+      codeBlock('Python · ' + p.fwl, raw('use-' + id)) +
+      '<h2 id="s-source">Source code</h2><p>The complete implementation shipped in the package. Imported as <code class="i">' + p.imp + '</code>.</p>' +
+      codeBlock('Python · ' + p.fwl + ' · ' + f.name, raw('src-' + id)) +
+      '</div>' +
+      '<aside class="side"><div><h3>Details</h3><dl class="kv">' +
+      '<div><dt>Package</dt><dd>' + id + '</dd></div>' +
+      '<div><dt>Framework</dt><dd>' + p.fwl + '</dd></div>' +
+      '<div><dt>Kind</dt><dd>' + kind + '</dd></div>' +
+      '<div><dt>Requires</dt><dd>' + p.req + '</dd></div>' +
+      '<div><dt>License</dt><dd>Apache 2.0</dd></div>' +
+      '<div><dt>Role</dt><dd>' + f.role + '</dd></div>' +
+      '</dl></div>' +
+      '<div><h3>Links</h3><dl class="kv">' +
+      '<div><dt>PyPI</dt><dd><a href="' + PYPI + id + '/" target="_blank" rel="noopener">' + id + '</a></dd></div>' +
+      '<div><dt>Source</dt><dd><a href="' + GH + id + '" target="_blank" rel="noopener">GitHub</a></dd></div>' +
+      '<div><dt>Also on</dt><dd><a href="#' + other + '">' + (p.fw === 'pytorch' ? 'TensorFlow' : 'PyTorch') + '</a></dd></div>' +
+      '</dl></div>' +
+      '<div class="jump"><h3>On this page</h3>' + jump.map(function (j) { return '<button type="button" data-jump="' + j[0] + '">' + j[1] + '</button>'; }).join('') + '</div>' +
+      '</aside></div>';
+  }
+
+  function cmdHtml(id) { return '<span class="cmd"><code>pip install ' + id + '</code>' + copyBtn('pip install ' + id, 'Copy install command') + '</span>'; }
+  function rowHtml(id) {
+    var p = PK[id], f = FAM[p.fam];
+    return '<article class="row"><h2><a href="#' + id + '">' + id + '</a></h2><p>' + f.short + '</p>' +
+      '<div class="meta"><span class="chip">' + p.fwl + '</span><span class="chip b">' + f.typeLabel.toLowerCase() + '</span><span class="chip n">apache-2.0</span>' + cmdHtml(id) + '</div></article>';
+  }
+  var mState = { fw: 'all', types: {}, q: '' };
+  function renderList() {
+    var types = Object.keys(mState.types).filter(function (k) { return mState.types[k]; });
+    var q = mState.q.trim().toLowerCase();
+    var out = IDS.filter(function (id) {
+      var p = PK[id], f = FAM[p.fam];
+      if (mState.fw !== 'all' && p.fw !== mState.fw) return false;
+      if (types.length && types.indexOf(f.type) < 0) return false;
+      if (q && (id + ' ' + f.name + ' ' + f.short + ' ' + p.fwl + ' ' + f.typeLabel).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    $('#m-count').textContent = out.length + ' of ' + IDS.length + ' models';
+    $('#m-list').innerHTML = out.length ? out.map(rowHtml).join('') : '<div class="empty">No models match these filters.</div>';
+  }
+  $$('#f-fw input').forEach(function (i) { i.addEventListener('change', function () { mState.fw = i.value; renderList(); }); });
+  $$('#f-type input').forEach(function (i) { i.addEventListener('change', function () { mState.types[i.value] = i.checked; renderList(); }); });
+  $('#m-search').addEventListener('input', function (e) { mState.q = e.target.value; renderList(); });
+  renderList();
+
+  /* ================= ROUTING ================= */
+  var homeActive = true;
+  function current() { return (location.hash || '').replace('#', ''); }
+  function show(h, isInitial) {
+    var scrollToId = null;
+    var isHomeAnchor = (h === 'publications' || h === 'presentations' || h === 'patents' || h === 'experience');
+    if (isHomeAnchor) { scrollToId = isInitial ? null : h; h = 'home'; }
+    if (!h || (VIEWS.indexOf(h) < 0 && !PK[h])) h = 'home';
+    $$('main > section').forEach(function (s) { s.hidden = true; });
+    if (PK[h]) {
+      var v = $('#view-pkg');
+      v.innerHTML = renderPkg(h);
+      v.hidden = false;
+    } else {
+      $('#view-' + h).hidden = false;
+    }
+    var navKey = PK[h] ? 'models' : h;
+    $$('.nav a[data-nav]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === navKey); });
+    homeActive = (h === 'home');
+    if (scrollToId) {
+      var target = document.getElementById(scrollToId);
+      if (target) {
+        if (target.tagName === 'DETAILS') target.open = true;
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+    if (homeActive && window.__stageResize) window.__stageResize();
+  }
+  function go(h) {
+    try { if (location.hash !== '#' + h) history.pushState(null, '', '#' + h); } catch (e) {}
+    show(h, false);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a) {
+      if (a.hasAttribute('data-resume')) return;
+      e.preventDefault();
+      go(a.getAttribute('href').slice(1));
+      return;
+    }
+    var j = e.target.closest('[data-jump]');
+    if (j) {
+      var el = document.getElementById(j.getAttribute('data-jump'));
+      if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
+  window.addEventListener('hashchange', function () { show(current(), false); });
+  window.addEventListener('popstate', function () { show(current(), false); });
+  show(current(), true);
+
+  /* ================= 3D OPTIMIZER LOSS SURFACE ================= */
+  (function () {
+    var cv = $('#hero-canvas'), stage = $('#stage');
+    if (!cv || !stage) return;
+    var ctx = cv.getContext('2d');
+    var XR = 3.2, YR = 2.4, NX = 40, NY = 28, ZS = 0.5, ZMAX = 3.5;
+    var F = function (x, y) { return 0.18 * x * x + 0.9 * y * y + 0.06 * Math.sin(1.9 * x) * Math.sin(1.9 * y); };
+    var G = function (x, y) { return [0.36 * x + 0.114 * Math.cos(1.9 * x) * Math.sin(1.9 * y), 1.8 * y + 0.114 * Math.sin(1.9 * x) * Math.cos(1.9 * y)]; };
+
+    var PX = [], PY = [], PZ = [];
+    for (var i = 0; i <= NX; i++) for (var j = 0; j <= NY; j++) {
+      var x = -XR + 2 * XR * i / NX, y = -YR + 2 * YR * j / NY;
+      PX.push(x); PY.push(y); PZ.push(F(x, y) * ZS);
+    }
+    var NP = PX.length, SX = new Float32Array(NP), SY = new Float32Array(NP), SD = new Float32Array(NP);
+    var NQ = NX * NY, order = new Array(NQ), qd = new Float32Array(NQ), fills = new Array(NQ);
+    for (var q = 0; q < NQ; q++) order[q] = q;
+    var idx = function (i, j) { return i * (NY + 1) + j; };
+
+    var COL = null;
+    function rgb(h) {
+      h = (h || '').trim();
+      if (h.charAt(0) === '#') { if (h.length === 4) h = '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3]; return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+      var m = h.match(/\d+/g); return m ? [+m[0], +m[1], +m[2]] : [128, 128, 128];
+    }
+    function mix(a, b, t) { return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')'; }
+    function readCols() {
+      var cs = getComputedStyle(document.documentElement), g = function (n) { return cs.getPropertyValue(n); };
+      COL = { bg: rgb(g('--bg')), ink: rgb(g('--heading')), muted: rgb(g('--muted')), accent: rgb(g('--accent')) };
+      COL.line = 'rgba(' + COL.ink.join(',') + ',0.20)';
+      COL.inkS = 'rgb(' + COL.ink.join(',') + ')'; COL.mutS = 'rgb(' + COL.muted.join(',') + ')'; COL.accS = 'rgb(' + COL.accent.join(',') + ')'; COL.bgS = 'rgb(' + COL.bg.join(',') + ')';
+      for (var i = 0; i < NX; i++) for (var j = 0; j < NY; j++) {
+        var z = (PZ[idx(i, j)] + PZ[idx(i + 1, j + 1)]) / 2, t = Math.min(1, z / ZMAX);
+        fills[i * NY + j] = mix(COL.bg, COL.accent, 0.16 * Math.pow(1 - t, 1.4));
+      }
+    }
+
+    var W = 0, H = 0, dpr = 1, scale = 50;
+    function resize() {
+      var r = cv.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      scale = Math.min(W / 8.8, H / 7.8);
+      if (!COL) readCols();
+      draw();
+    }
+    window.__stageResize = resize;
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
+
+    var BASE = -0.55, yaw = BASE, pitch = 0.92, dir = 1, D = 11, ZC = 0.9;
+    function proj(x, y, z, out) {
+      var c = Math.cos(yaw), s = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var rx = x * c - y * s, ry = x * s + y * c;
+      var up = z * cp + ry * sp - ZC * cp, depth = ry * cp - z * sp;
+      var kk = D / (D + depth);
+      out[0] = W / 2 + rx * kk * scale; out[1] = H * 0.46 - up * kk * scale; out[2] = depth;
+    }
+
+    var STARTS = [[-2.6, 1.9], [2.5, -1.7], [-2.2, -2.0], [2.4, 1.8]], si = 0;
+    var TOTAL = 110, STEP_MS = 55, HOLD = 2600;
+    var opts, step, acc, hold;
+    function mk(kind, x, y) { return { kind: kind, p: [x, y], v: [0, 0], m: [0, 0], s: [0, 0], A: [1.718281828, 1.718281828], t: 0, path: [[x, y, F(x, y) * ZS]] }; }
+    function stepOpt(o) {
+      var g = G(o.p[0], o.p[1]); o.t++;
+      for (var i = 0; i < 2; i++) {
+        var gi = g[i];
+        if (o.kind === 'sgd') { o.v[i] = 0.9 * o.v[i] + gi; o.p[i] -= 0.05 * o.v[i]; }
+        else if (o.kind === 'adam') {
+          o.m[i] = 0.9 * o.m[i] + 0.1 * gi; o.s[i] = 0.999 * o.s[i] + 0.001 * gi * gi;
+          var mh = o.m[i] / (1 - Math.pow(0.9, o.t)), sh = o.s[i] / (1 - Math.pow(0.999, o.t));
+          o.p[i] -= 0.1 * mh / (Math.sqrt(sh) + 1e-8);
+        } else {
+          var lr = 0.1; o.A[i] += gi * gi; o.p[i] *= 1 - lr * 5e-4;
+          var e = lr / (Math.log(1 + o.A[i]) + 1e-8);
+          o.v[i] = 0.9 * o.v[i] + gi; o.p[i] -= e * (gi + 0.9 * o.v[i]);
+        }
+      }
+      o.p[0] = Math.max(-XR, Math.min(XR, o.p[0])); o.p[1] = Math.max(-YR, Math.min(YR, o.p[1]));
+      o.path.push([o.p[0], o.p[1], F(o.p[0], o.p[1]) * ZS]);
+    }
+    function reset() {
+      var s = STARTS[si % STARTS.length]; si++;
+      opts = { sgd: mk('sgd', s[0], s[1]), adam: mk('adam', s[0], s[1]), zen: mk('zen', s[0], s[1]) };
+      step = 0; acc = 0; hold = 0;
+    }
+    function stepAll() { stepOpt(opts.sgd); stepOpt(opts.adam); stepOpt(opts.zen); step++; }
+    reset();
+
+    var P = [0, 0, 0];
+    function trail(o, color, w) {
+      var pts = o.path;
+      ctx.beginPath();
+      for (var i = 0; i < pts.length; i++) { proj(pts[i][0], pts[i][1], pts[i][2] + 0.07, P); if (i) ctx.lineTo(P[0], P[1]); else ctx.moveTo(P[0], P[1]); }
+      ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+      var last = pts[pts.length - 1]; proj(last[0], last[1], last[2] + 0.07, P);
+      ctx.beginPath(); ctx.arc(P[0], P[1], w + 2.5, 0, 6.2832); ctx.fillStyle = color; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = COL.bgS; ctx.stroke();
+    }
+    function draw() {
+      if (!COL || !W) return;
+      ctx.clearRect(0, 0, W, H);
+      var i, j, k, pr = [0, 0, 0];
+      for (k = 0; k < NP; k++) { proj(PX[k], PY[k], PZ[k], pr); SX[k] = pr[0]; SY[k] = pr[1]; SD[k] = pr[2]; }
+      for (i = 0; i < NX; i++) for (j = 0; j < NY; j++) { qd[i * NY + j] = SD[idx(i, j)] + SD[idx(i + 1, j + 1)]; }
+      order.sort(function (a, b) { return qd[b] - qd[a]; });
+      ctx.lineWidth = 0.7; ctx.strokeStyle = COL.line; ctx.lineJoin = 'round';
+      for (var n = 0; n < NQ; n++) {
+        var qi = order[n], a = (qi / NY) | 0, b = qi % NY;
+        var p0 = idx(a, b), p1 = idx(a + 1, b), p2 = idx(a + 1, b + 1), p3 = idx(a, b + 1);
+        ctx.beginPath(); ctx.moveTo(SX[p0], SY[p0]); ctx.lineTo(SX[p1], SY[p1]); ctx.lineTo(SX[p2], SY[p2]); ctx.lineTo(SX[p3], SY[p3]); ctx.closePath();
+        ctx.fillStyle = fills[qi]; ctx.fill(); ctx.stroke();
+      }
+      proj(0, 0, F(0, 0) * ZS + 0.05, P);
+      ctx.beginPath(); ctx.arc(P[0], P[1], 8, 0, 6.2832); ctx.strokeStyle = COL.mutS; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.stroke(); ctx.setLineDash([]);
+      trail(opts.sgd, COL.mutS, 1.5); trail(opts.adam, COL.inkS, 1.7); trail(opts.zen, COL.accS, 2.2);
+    }
+    var elS = $('#l-sgd'), elA = $('#l-adam'), elZ = $('#l-zen'), elT = $('#l-step');
+    function hud() {
+      elS.textContent = F(opts.sgd.p[0], opts.sgd.p[1]).toFixed(4);
+      elA.textContent = F(opts.adam.p[0], opts.adam.p[1]).toFixed(4);
+      elZ.textContent = F(opts.zen.p[0], opts.zen.p[1]).toFixed(4);
+      elT.textContent = ('00' + step).slice(-3);
+    }
+
+    var drag = null;
+    cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+    cv.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      yaw += (e.clientX - drag.x) * 0.008; pitch = Math.max(0.35, Math.min(1.35, pitch + (e.clientY - drag.y) * 0.005));
+      drag.x = e.clientX; drag.y = e.clientY;
+      if (reduce) draw();
+    });
+    var endDrag = function () { drag = null; dir = yaw > BASE ? -1 : 1; };
+    cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+
+    readCols(); resize();
+    if (reduce) {
+      while (step < TOTAL) stepAll();
+      hud(); draw();
+      return;
+    }
+    var last = 0, frames = 0;
+    function frame(ts) {
+      requestAnimationFrame(frame);
+      var dt = Math.min(64, ts - last); last = ts;
+      if (!homeActive || document.hidden || !W) return;
+      if (!drag) {
+        yaw += dir * 0.00011 * dt;
+        if (yaw > BASE + 0.7) dir = -1; else if (yaw < BASE - 0.7) dir = 1;
+      }
+      if (step < TOTAL) { acc += dt; while (acc >= STEP_MS && step < TOTAL) { stepAll(); acc -= STEP_MS; } }
+      else { hold += dt; if (hold > HOLD) reset(); }
+      draw();
+      if ((frames++ & 3) === 0) hud();
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>
