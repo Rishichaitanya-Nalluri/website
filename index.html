@@ -43,13 +43,14 @@
   code,pre{font-family:var(--mono)}
   .wrap{max-width:1280px;width:100%;margin:0 auto;padding-left:32px;padding-right:32px}
   main.wrap{flex:1 0 auto}
+  .name-short{display:none}
 
   /* ================= MASTHEAD ================= */
   .masthead{border-bottom:1px solid var(--line);background:var(--bg)}
   .masthead-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
-  .brand{text-decoration:none;font-weight:700;font-size:21px;color:var(--heading)}
+  .brand{text-decoration:none;font-weight:700;font-size:21px;color:var(--heading);white-space:nowrap}
   .nav{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;font-size:19px}
-  .nav a{text-decoration:none;padding:4px 0;color:var(--ink);border-bottom:2px solid transparent}
+  .nav a{text-decoration:none;padding:4px 0;color:var(--ink);border-bottom:2px solid transparent;white-space:nowrap}
   .nav a:hover{color:var(--heading);border-bottom-color:#c5c9cc}
   .nav a.on{color:var(--heading);font-weight:600;border-bottom-color:var(--ink)}
 
@@ -61,7 +62,7 @@
   .author-name{font-size:18px;font-weight:700;line-height:1.35;margin:0 0 8px;color:var(--heading)}
   .author-bio{font-size:14.5px;color:var(--ink);line-height:1.5;margin:0 0 20px}
   .author-bio p{margin:0}
-  .follow-btn{display:none;margin-bottom:12px;padding:6px 14px;font-size:14px;font-weight:500;border:1px solid var(--border);border-radius:4px;background:#fff;cursor:pointer}
+  .follow-btn{display:none}
   .author-urls{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px;line-height:1.5}
   .author-urls li{color:var(--ink)}
   .author-urls a{text-decoration:none;color:var(--ink)}
@@ -255,16 +256,39 @@
   .foot-links a{text-decoration:none}
   .foot-links a:hover{color:var(--heading);text-decoration:underline}
 
-  /* ================= RESPONSIVE ================= */
+  /* ================= RESPONSIVE (Exact Minimal Mistakes mobile profile + Follow popover) ================= */
   @media (max-width:960px){
-    .mm-layout{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:24px}
-    .sidebar{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-    .author-avatar{width:88px;height:88px;margin:0}
-    .author-head{flex:1;min-width:180px}
-    .author-bio{margin-bottom:0}
-    .author-urls-wrap{width:100%}
-    .follow-btn{display:inline-flex;align-items:center;gap:6px}
-    .author-urls{display:none;padding-top:6px}
+    .mm-layout{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px}
+    .sidebar{
+      position:relative;top:auto;
+      display:flex;flex-wrap:nowrap;align-items:center;gap:14px;
+      padding-bottom:6px;border-bottom:none;
+    }
+    .author-avatar{width:50px;height:50px;margin:0;padding:2px;flex:none}
+    .author-head{flex:1;min-width:0}
+    .author-name{font-size:16px;margin:0 0 2px}
+    .author-bio{font-size:13px;margin:0;color:var(--ink)}
+    .author-urls-wrap{position:relative;flex:none;width:auto;margin-left:auto}
+    .follow-btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      margin:0;padding:7px 14px;font-size:13.5px;font-weight:600;
+      color:#3d4144;background:#e4e6e8;border:1px solid #d2d5d8;border-radius:4px;
+      cursor:pointer;
+    }
+    .follow-btn:hover{background:#d8dbde}
+    .author-urls{
+      display:none;position:absolute;right:0;top:calc(100% + 10px);z-index:50;
+      min-width:215px;padding:12px 16px;margin:0;
+      background:#ffffff;border:1px solid #d6d6d6;border-radius:6px;
+      box-shadow:0 4px 16px rgba(0,0,0,.14);
+      gap:10px;font-size:14px;
+    }
+    .author-urls::before{
+      content:"";position:absolute;top:-7px;right:22px;
+      width:12px;height:12px;background:#ffffff;
+      border-left:1px solid #d6d6d6;border-top:1px solid #d6d6d6;
+      transform:rotate(45deg);
+    }
     .author-urls.open{display:grid}
     .news-grid{grid-template-columns:minmax(0,1fr)}
     .detail{grid-template-columns:minmax(0,1fr);gap:40px}
@@ -279,11 +303,13 @@
     #m-list{order:3}
   }
   @media (max-width:640px){
+    .name-full{display:none}
+    .name-short{display:inline}
     body,.page-content p{font-size:16px}
     .wrap{padding-left:18px;padding-right:18px}
-    .masthead-in{min-height:60px}
-    .brand{font-size:18px}
-    .nav{gap:4px 16px;font-size:16px}
+    .masthead-in{min-height:60px;gap:12px}
+    .brand{font-size:19px}
+    .nav{flex-wrap:nowrap;gap:18px;font-size:16px}
     .publication-item{flex-direction:column;align-items:flex-start}
     .teaser-img{width:100%;max-width:240px}
     details.mm-sec > summary{flex-wrap:wrap}
@@ -294,7 +320,7 @@
 
 <header class="masthead">
   <div class="wrap masthead-in">
-    <a class="brand" href="#home">Rishi Chaitanya Nalluri</a>
+    <a class="brand" href="#home"><span class="name-full">Rishi Chaitanya Nalluri</span><span class="name-short">Rishi</span></a>
     <nav class="nav" aria-label="Primary">
       <a data-resume href="#" target="_blank" rel="noopener">CV</a>
       <a href="#publications">Publications</a>
@@ -309,13 +335,13 @@
   <section id="view-home">
     <div class="mm-layout">
 
-      <!-- LEFT STICKY SIDEBAR -->
+      <!-- LEFT STICKY SIDEBAR (Desktop) / TOP PROFILE ROW + FOLLOW POPOVER (Mobile) -->
       <aside class="sidebar" aria-label="Profile">
         <div class="author-avatar">
           <img src="https://drive.google.com/thumbnail?id=1upsCVmGc6xQUR7Ey4oh0WgI3xlePQx1q&amp;sz=w1600" alt="Portrait of Rishi Chaitanya Sri Prasad Nalluri" referrerpolicy="no-referrer">
         </div>
         <div class="author-head">
-          <h1 class="author-name">Rishi Chaitanya Nalluri</h1>
+          <h1 class="author-name"><span class="name-full">Rishi Chaitanya Nalluri</span><span class="name-short">Rishi</span></h1>
           <div class="author-bio">
             <p>M.S. in AI @ Penn State</p>
           </div>
@@ -335,15 +361,15 @@
 
       <!-- RIGHT MAIN COLUMN -->
       <article class="page-content">
-        <p>Hi, I'm Rishi! I'm a Masters student in Artificial Intelligence at Pennsylvania State University (GPA 4.00/4.00), where I work as a Graduate Research Assistant coadvised by <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> and <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. My research spans logarithmic optimization for deep learning and monocular 3D motion representation for clinical motor analysis. I also serve as a peer reviewer for ICLR (2025, 2026), NeurIPS (2026), and ICML (2027, upcoming), having reviewed ~10 papers across machine learning, deep learning, and large language models.</p>
+        <p>I am a Master's student in Artificial Intelligence at Pennsylvania State University (GPA: 4.00/4.00), where I work as a Graduate Research Assistant advised by <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> and <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. I enjoy digging beneath high-level frameworks to understand the mathematics of how models train, generalize, and occasionally break—and building better methods from the ground up.</p>
 
-        <p>My independent research focuses on logarithmic scaling applied across training systems—from activation functions (<a href="#loglu-pytorch">LogLU</a>) to optimizers (<a href="#zengrad-pytorch">ZenGrad</a>)—which I released as open-source <a href="#models">PyPI packages</a> for both PyTorch and TensorFlow. I am currently open to Summer 2027 internships in ML/Deep Learning Research and AI/LLM Engineering.</p>
+        <p>Alongside my graduate research, I build and maintain open-source deep learning packages (<a href="#loglu-pytorch">LogLU</a> and <a href="#zengrad-pytorch">ZenGrad</a>) for PyTorch and TensorFlow on PyPI, and serve as a peer reviewer for ICLR, NeurIPS, and ICML. I have also presented my work internationally at conferences including ICMLC and BSBB.</p>
 
         <div class="motivation-box">
-          Neural networks learn remarkably well, yet the mathematics explaining why is still being written. I am drawn to that gap: studying how gradients flow, why training stays stable or falls apart, and building new formulations from first principles—from the math all the way to working implementations.
+          Neural networks learn remarkably well, yet the mathematics explaining why is still being written. That gap is what draws me in: studying how gradients behave, why training stays stable or falls apart, and turning new mathematical ideas into working code.
         </div>
 
-        <p>You can reach me at <a href="mailto:rishichaitanya888@gmail.com">rishichaitanya888@gmail.com</a>. I'd love to hear from you!</p>
+        <p>I am currently open to Summer 2027 internships in ML / Deep Learning Research and AI / LLM Engineering. You can reach me at <a href="mailto:rishichaitanya888@gmail.com">rishichaitanya888@gmail.com</a>.</p>
 
         <!-- NEWS + INTERACTIVE 3D OPTIMIZER VISUAL -->
         <h2 class="section-title">News</h2>
@@ -943,12 +969,25 @@ model.compile(
   var RESUME_URL = '/assets/pdfs/CV.pdf';
   $$('[data-resume]').forEach(function (a) { a.setAttribute('href', RESUME_URL); });
 
-  /* Mobile sidebar "Follow" button */
+  /* Mobile sidebar "Follow" popover toggle */
   var followBtn = $('#follow-toggle'), authorUrls = $('#author-urls');
   if (followBtn && authorUrls) {
-    followBtn.addEventListener('click', function () {
+    followBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
       var open = authorUrls.classList.toggle('open');
       followBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.author-urls-wrap') && authorUrls.classList.contains('open')) {
+        authorUrls.classList.remove('open');
+        followBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    authorUrls.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        authorUrls.classList.remove('open');
+        followBtn.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
