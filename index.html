@@ -378,7 +378,7 @@
           <button class="follow-btn" id="follow-toggle" type="button" aria-expanded="false">Follow</button>
           <ul class="author-urls" id="author-urls">
             <li>Greater Philadelphia, PA, USA</li>
-            <li><a href="mailto:rishichaitanya888@gmail.com">Email</a></li>
+            <li><a href="mailto:rbn5301@psu.edu">Email</a></li>
             <li><a href="https://openreview.net/profile?id=%7ERishi_Chaitanya_Sri_Prasad_Nalluri1" target="_blank" rel="noopener">OpenReview</a></li>
             <li><a href="https://in.linkedin.com/in/rishichaitanya" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="https://github.com/Rishichaitanya-Nalluri" target="_blank" rel="noopener">GitHub</a></li>
@@ -389,15 +389,15 @@
 
       <!-- RIGHT MAIN COLUMN -->
       <article class="page-content">
-        <p>I am a Master's student in Artificial Intelligence at Pennsylvania State University (GPA: 4.00/4.00), where I work as a Graduate Research Assistant advised by <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> and <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. I enjoy digging beneath high-level frameworks to understand the mathematics of how models train, generalize, and occasionally break—and building better methods from the ground up.</p>
+        <p>Hi, I'm Rishi! I am a Master's student in Artificial Intelligence at Pennsylvania State University (GPA: 4.00/4.00), where I work as a Graduate Research Assistant advised by <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> and <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. I enjoy looking beneath high-level frameworks to understand the mathematics of how models train and generalize—and building better methods from the ground up, including the <a href="#zengrad-pytorch">ZenGrad</a> optimizer.</p>
 
-        <p>Alongside my graduate research, I build and maintain open-source deep learning packages (<a href="#loglu-pytorch">LogLU</a> and <a href="#zengrad-pytorch">ZenGrad</a>) for PyTorch and TensorFlow on PyPI, and serve as a peer reviewer for ICLR, NeurIPS, and ICML. I have also presented my work internationally at conferences including ICMLC and BSBB.</p>
+        <p>Alongside my graduate research, I build and maintain <a href="#models">open-source deep learning packages</a> for PyTorch and TensorFlow on PyPI, and serve as a peer reviewer for ICLR, NeurIPS, and ICML. I have also presented my work internationally at conferences including ICMLC and BSBB.</p>
 
         <div class="motivation-box">
-          Neural networks learn remarkably well, yet the mathematics explaining why is still being written. That gap is what draws me in: studying how gradients behave, why training stays stable or falls apart, and turning new mathematical ideas into working code.
+          I love connecting math with practical engineering—understanding why an algorithm behaves the way it does and turning new ideas into clean, reliable code.
         </div>
 
-        <p>I am currently open to Summer 2027 internships in ML / Deep Learning Research and AI / LLM Engineering. You can reach me at <a href="mailto:rishichaitanya888@gmail.com">rishichaitanya888@gmail.com</a>.</p>
+        <p>I am currently open to Summer 2027 internships in ML / Deep Learning Research and AI / LLM Engineering. You can reach me at <a href="mailto:rbn5301@psu.edu">rbn5301@psu.edu</a>.</p>
 
         <!-- NEWS + INTERACTIVE 3D OPTIMIZER VISUAL -->
         <h2 class="section-title">News</h2>
@@ -445,7 +445,7 @@
               <li class="selected-publication">
                 <div class="publication-item">
                   <div class="teaser-img">
-                    <img src="https://drive.google.com/thumbnail?id=1mJQg7iMQQ4mmoqapr_FA8XbORNhfnMYl&amp;sz=w1200" alt="Gradients through logarithmic scaling: LogLU and ZenGrad flowchart" referrerpolicy="no-referrer">
+                    <img src="https://drive.google.com/thumbnail?id=1mJQg7iMQQ4mmoqapr_FA8XbORNhfnMYl&amp;sz=w1200" alt="Gradients through logarithmic scaling: ZenGrad optimizer flowchart" referrerpolicy="no-referrer">
                   </div>
                   <div class="publication-details">
                     <div class="pub-title">Gradients through Logarithmic Scaling Formulations</div>
@@ -453,7 +453,6 @@
                     <div class="pub-venue">Ongoing, Targeting ICML 2027 (May 2026 – Present)</div>
                     <div class="pub-badges">
                       <span>[<button type="button" data-abs aria-expanded="false">Details</button>]</span>
-                      <span>[<a href="#loglu-pytorch">LogLU</a>]</span>
                       <span>[<a href="#zengrad-pytorch">ZenGrad</a>]</span>
                       <span>[<a href="https://github.com/Rishichaitanya-Nalluri" target="_blank" rel="noopener">Code</a>]</span>
                     </div>
@@ -465,6 +464,37 @@
                         <li><strong>Detection &amp; Segmentation:</strong> On PASCAL VOC (Faster R-CNN), AP<sub>50</sub> rose 0.74% over AdamW (up to 1.70% over AdaBelief) and AP<sub>75</sub> rose 1.51% over AdamW (up to 2.00% over Lion). On UperNet (ResNet-50), mAcc rose 1.62–1.91% over every baseline.</li>
                         <li><strong>Monitoring:</strong> Integrated Weights &amp; Biases (Wandb) for live tracking of GPU metrics (memory, utilization, bandwidth) and training curves.</li>
                       </ul>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="selected-publication">
+                <div class="publication-item">
+                  <div class="teaser-img soft">
+                    <svg viewBox="0 0 280 210" role="img" aria-label="Logarithmic Linear Units (LogLU) activation curve and derivative">
+                      <line x1="36" y1="138" x2="256" y2="138" stroke="#cccccc" stroke-width="1.2"/>
+                      <line x1="168" y1="22" x2="168" y2="176" stroke="#cccccc" stroke-width="1.2"/>
+                      <path d="M 44 138 L 168 138 L 244 46" fill="none" stroke="#8a929a" stroke-width="1.5" stroke-dasharray="4 4"/>
+                      <path d="M 44 130 Q 112 124 168 96 L 244 96" fill="none" stroke="#224b8d" stroke-width="2"/>
+                      <path d="M 44 172 C 95 168 140 156 168 138 L 244 46" fill="none" stroke="#222222" stroke-width="2.2"/>
+                      <text x="52" y="42" style="fill:#222222;font-weight:600">LogLU f(x)</text>
+                      <text x="52" y="58" style="fill:#224b8d">LogLU f′(x)</text>
+                      <text x="52" y="74" style="fill:#5c636e">ReLU</text>
+                      <text x="140" y="196" text-anchor="middle">Logarithmic Linear Units (LogLU)</text>
+                    </svg>
+                  </div>
+                  <div class="publication-details">
+                    <div class="pub-title">Logarithmic Linear Units (LogLU)</div>
+                    <div class="pub-authors"><strong>Rishi Chaitanya Sri Prasad Nalluri</strong></div>
+                    <div class="pub-venue">Ongoing, Targeting ICML 2027 Workshop</div>
+                    <div class="pub-badges">
+                      <span>[<button type="button" data-abs aria-expanded="false">Details</button>]</span>
+                      <span>[<a href="#loglu-pytorch">LogLU</a>]</span>
+                      <span>[<a href="https://github.com/Rishichaitanya-Nalluri" target="_blank" rel="noopener">Code</a>]</span>
+                    </div>
+                    <div class="abs" hidden>
+                      <p>LogLU is an elementwise activation function defined as the identity <em>f(x) = x</em> for positive inputs (<em>x &gt; 0</em>) and a logarithmic curve <em>f(x) = −ln(1 − x)</em> for non-positive inputs (<em>x ≤ 0</em>). Both pieces meet continuously at zero with matching value and slope, while the negative-side derivative <em>f′(x) = 1 / (1 − x)</em> decays slowly rather than vanishing exponentially—allowing strongly negative pre-activations to continue propagating gradients during training.</p>
                     </div>
                   </div>
                 </div>
