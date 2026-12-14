@@ -21,9 +21,9 @@
     color-scheme:light;
     box-sizing:border-box;
     --bg:#ffffff;
-    --ink:#3d4144;
-    --heading:#222222;
-    --muted:#5c636e;
+    --ink:#363a3d;
+    --heading:#191919;
+    --muted:#545b66;
     --line:#e2e5e9;
     --border:#cccccc;
     --surface:#f7f7f9;
@@ -34,7 +34,7 @@
     --chip-a-fg:#1d4ed8;
     --chip-b-bg:#e1f5f7;
     --chip-b-fg:#0b6f7e;
-    --btn-bg:#222222;
+    --btn-bg:#191919;
     --btn-fg:#ffffff;
     --c-kw:#7b3fc4;
     --c-str:#0c7a4b;
@@ -431,7 +431,7 @@
       <article class="page-content">
         <p>Hi, I'm Rishi! I am a Master's student in Artificial Intelligence at <a href="https://www.psu.edu/" target="_blank" rel="noopener">Pennsylvania State University</a> (GPA: 4.00/4.00), where I work as a Graduate Research Assistant advised by <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> and <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. I enjoy looking beneath high-level frameworks to understand the mathematics of how models train and generalize, and building new methods from the ground up. In particular, I have developed a new logarithmic optimization framework—the <a href="#zengrad-pytorch">ZenGrad</a> optimizer—along with a novel activation function, <a href="#loglu-pytorch">LogLU</a>, designed to keep gradients stable and improve model training.</p>
 
-        <p>Alongside my graduate research, I release and maintain these methods as <a href="#models">open-source deep learning packages</a> for <a href="https://pytorch.org/" target="_blank" rel="noopener">PyTorch</a> and <a href="https://www.tensorflow.org/" target="_blank" rel="noopener">TensorFlow</a> on <a href="https://pypi.org/" target="_blank" rel="noopener">PyPI</a>, and serve as a peer reviewer for <a href="https://iclr.cc/" target="_blank" rel="noopener">ICLR</a>, <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS</a>, and <a href="https://icml.cc/" target="_blank" rel="noopener">ICML</a>. I have also presented my work internationally at conferences including <a href="https://www.icmlc.org/2024.html" target="_blank" rel="noopener">ICMLC 2024</a> and BSBB.</p>
+        <p>Alongside my graduate research, I release and maintain these methods as <a href="#models">open-source deep learning packages</a> for PyTorch and TensorFlow on <a href="https://pypi.org/" target="_blank" rel="noopener">PyPI</a>, and serve as a peer reviewer for <a href="https://iclr.cc/" target="_blank" rel="noopener">ICLR</a>, <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS</a>, and <a href="https://icml.cc/" target="_blank" rel="noopener">ICML</a>. I have also presented my work internationally at conferences including <a href="https://www.icmlc.org/2024.html" target="_blank" rel="noopener">ICMLC 2024</a> and BSBB.</p>
 
         <div class="motivation-box">
           Neural networks work remarkably well, yet the mathematics explaining why is still catching up—and that gap is what pulls me in. I am drawn to how gradients flow through a network, what keeps optimization stable or pushes it to collapse, and what lets a model generalize beyond the data it has seen. Rather than treating standard layers and optimizers as fixed building blocks, I like to go beneath the surface, rethink the underlying equations, and test whether a cleaner mathematical formulation can make models learn better.
@@ -448,7 +448,7 @@
               <li>[Aug '26] Started my Masters in Artificial Intelligence at <a href="https://www.psu.edu/" target="_blank" rel="noopener">Pennsylvania State University</a>.</li>
               <li>[May '26] Launched large-scale benchmarking for <em>Gradients through Logarithmic Scaling Formulations</em> (<a href="#zengrad-pytorch">ZenGrad</a>) across vision, detection, segmentation, and LLMs (targeting <a href="https://icml.cc/" target="_blank" rel="noopener">ICML 2027</a>).</li>
               <li>[2026] Serving as a peer reviewer for <a href="https://iclr.cc/" target="_blank" rel="noopener">ICLR 2026</a>, <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS 2026</a>, and upcoming <a href="https://icml.cc/" target="_blank" rel="noopener">ICML 2027</a>.</li>
-              <li>[2025] Released 4 open-source <a href="#models">PyPI packages</a> for <a href="#loglu-pytorch">LogLU</a> and <a href="#zengrad-pytorch">ZenGrad</a> across <a href="https://pytorch.org/" target="_blank" rel="noopener">PyTorch</a> and <a href="https://www.tensorflow.org/" target="_blank" rel="noopener">TensorFlow</a>.</li>
+              <li>[2025] Released 4 open-source <a href="#models">PyPI packages</a> for <a href="#loglu-pytorch">LogLU</a> and <a href="#zengrad-pytorch">ZenGrad</a> across PyTorch and TensorFlow.</li>
               <li>[Sep '24] Began serving as a peer reviewer for <a href="https://iclr.cc/" target="_blank" rel="noopener">ICLR 2025</a>.</li>
               <li>[Feb '24] 15-minute oral presentation at <a href="https://www.icmlc.org/2024.html" target="_blank" rel="noopener">ICMLC 2024</a> in Shenzhen, China.</li>
               <li>[Dec '22] Poster &amp; flash talk on ML for bio-oil prediction at BSBB 2022, <a href="https://www.iitg.ac.in/" target="_blank" rel="noopener">IIT Guwahati</a>.</li>
@@ -460,7 +460,7 @@
             <canvas id="hero-canvas" role="img" aria-label="Three optimizers descending a three-dimensional loss surface. Drag to rotate."></canvas>
             <div class="hud" id="hud">
               <div class="r" style="--c:#6f777d"><i class="sw"></i>SGD + momentum<b id="l-sgd">0.0000</b></div>
-              <div class="r" style="--c:#222222"><i class="sw"></i>Adam<b id="l-adam">0.0000</b></div>
+              <div class="r" style="--c:#191919"><i class="sw"></i>Adam<b id="l-adam">0.0000</b></div>
               <div class="r" style="--c:#1d4ed8"><i class="sw"></i>ZenGrad (Proposed)<b id="l-zen">0.0000</b></div>
               <div class="n">step <span id="l-step">000</span> · toy loss surface · drag to rotate</div>
             </div>
@@ -518,10 +518,10 @@
                       <line x1="168" y1="22" x2="168" y2="176" stroke="#cccccc" stroke-width="1.2"/>
                       <path d="M 44 138 L 168 138 L 244 46" fill="none" stroke="#8a929a" stroke-width="1.5" stroke-dasharray="4 4"/>
                       <path d="M 44 130 Q 112 124 168 96 L 244 96" fill="none" stroke="#1d4ed8" stroke-width="2"/>
-                      <path d="M 44 172 C 95 168 140 156 168 138 L 244 46" fill="none" stroke="#222222" stroke-width="2.2"/>
-                      <text x="52" y="42" style="fill:#222222;font-weight:600">LogLU f(x)</text>
+                      <path d="M 44 172 C 95 168 140 156 168 138 L 244 46" fill="none" stroke="#191919" stroke-width="2.2"/>
+                      <text x="52" y="42" style="fill:#191919;font-weight:600">LogLU f(x)</text>
                       <text x="52" y="58" style="fill:#1d4ed8">LogLU f′(x)</text>
-                      <text x="52" y="74" style="fill:#5c636e">ReLU</text>
+                      <text x="52" y="74" style="fill:#545b66">ReLU</text>
                       <text x="140" y="196" text-anchor="middle">Logarithmic Linear Units (LogLU)</text>
                     </svg>
                   </div>
@@ -546,16 +546,16 @@
                 <div class="publication-item">
                   <div class="teaser-img soft">
                     <svg viewBox="0 0 280 210" role="img" aria-label="Multi-view Teacher to Monocular Student 3D Estimation pipeline">
-                      <rect x="12" y="28" width="76" height="44" rx="7" fill="none" stroke="#222222" stroke-width="1.5"/>
+                      <rect x="12" y="28" width="76" height="44" rx="7" fill="none" stroke="#191919" stroke-width="1.5"/>
                       <text x="50" y="47" text-anchor="middle">2D Body</text>
                       <text x="50" y="61" text-anchor="middle">RTMW / DINO</text>
                       <rect x="102" y="28" width="76" height="44" rx="7" fill="#1d4ed8" fill-opacity=".10" stroke="#1d4ed8" stroke-width="1.7"/>
                       <text x="140" y="47" text-anchor="middle" style="fill:#1d4ed8">Multi-view</text>
                       <text x="140" y="61" text-anchor="middle" style="fill:#1d4ed8">Teacher</text>
-                      <rect x="192" y="28" width="76" height="44" rx="7" fill="none" stroke="#222222" stroke-width="1.5"/>
+                      <rect x="192" y="28" width="76" height="44" rx="7" fill="none" stroke="#191919" stroke-width="1.5"/>
                       <text x="230" y="47" text-anchor="middle">Monocular</text>
                       <text x="230" y="61" text-anchor="middle">3D Student</text>
-                      <path d="M88 50 L102 50 M178 50 L192 50" fill="none" stroke="#5c636e" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M88 50 L102 50 M178 50 L192 50" fill="none" stroke="#545b66" stroke-width="1.5" stroke-linecap="round"/>
                       <rect x="34" y="102" width="212" height="54" rx="7" fill="none" stroke="#cccccc" stroke-width="1.4" stroke-dasharray="3 3"/>
                       <text x="140" y="124" text-anchor="middle">Weighted Triangulation + MHR Fit</text>
                       <text x="140" y="142" text-anchor="middle">SAM 3D Body (DINOv3 ViT-L)</text>
@@ -1208,13 +1208,13 @@ model.compile(
     [-2, -1, 0, 1, 2, 3].forEach(function (y) { g += '<line class="gl" x1="' + l + '" x2="' + (W - r) + '" y1="' + sy(y) + '" y2="' + sy(y) + '"/><text class="ax" x="' + (l - 8) + '" y="' + (sy(y) + 4) + '" text-anchor="end">' + y + '</text>'; });
     g += '<line class="ab" x1="' + sx(0) + '" x2="' + sx(0) + '" y1="' + t + '" y2="' + (H - b) + '"/><line class="ab" x1="' + l + '" x2="' + (W - r) + '" y1="' + sy(0) + '" y2="' + sy(0) + '"/>';
     var lg = function (y, label, stroke, dash) {
-      return '<line x1="' + (l + 14) + '" x2="' + (l + 40) + '" y1="' + y + '" y2="' + y + '" stroke="' + stroke + '" stroke-width="2" ' + (dash ? 'stroke-dasharray="4 4"' : '') + '/><text class="ax" x="' + (l + 48) + '" y="' + (y + 4) + '" style="fill:#222222">' + label + '</text>';
+      return '<line x1="' + (l + 14) + '" x2="' + (l + 40) + '" y1="' + y + '" y2="' + y + '" stroke="' + stroke + '" stroke-width="2" ' + (dash ? 'stroke-dasharray="4 4"' : '') + '/><text class="ax" x="' + (l + 48) + '" y="' + (y + 4) + '" style="fill:#191919">' + label + '</text>';
     };
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="LogLU value and derivative compared with ReLU">' + g +
-      '<path d="' + path(relu) + '" fill="none" stroke="#6f777d" stroke-width="1.6" stroke-dasharray="4 4"/>' +
+      '<path d="' + path(relu) + '" fill="none" stroke="#545b66" stroke-width="1.6" stroke-dasharray="4 4"/>' +
       '<path d="' + path(d) + '" fill="none" stroke="#1d4ed8" stroke-width="2"/>' +
-      '<path d="' + path(f) + '" fill="none" stroke="#222222" stroke-width="2"/>' +
-      lg(30, 'LogLU f(x)', '#222222') + lg(50, 'LogLU f′(x)', '#1d4ed8') + lg(70, 'ReLU', '#6f777d', true) +
+      '<path d="' + path(f) + '" fill="none" stroke="#191919" stroke-width="2"/>' +
+      lg(30, 'LogLU f(x)', '#191919') + lg(50, 'LogLU f′(x)', '#1d4ed8') + lg(70, 'ReLU', '#545b66', true) +
       '<text class="ax" x="' + ((l + W - r) / 2) + '" y="' + (H - 4) + '" text-anchor="middle">input x</text></svg>';
   }
 
@@ -1390,11 +1390,11 @@ model.compile(
 
     var COL = {
       bg: [255, 255, 255],
-      ink: [34, 34, 34],
+      ink: [25, 25, 25],
       muted: [111, 119, 125],
       accent: [29, 78, 216],
-      line: 'rgba(34,34,34,0.20)',
-      inkS: '#222222',
+      line: 'rgba(25,25,25,0.20)',
+      inkS: '#191919',
       mutS: '#6f777d',
       accS: '#1d4ed8',
       bgS: '#ffffff'
