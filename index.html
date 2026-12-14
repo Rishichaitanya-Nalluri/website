@@ -24,14 +24,14 @@
     --ink:#3d4144;
     --heading:#222222;
     --muted:#5c636e;
-    --line:#f2f3f3;
+    --line:#e2e5e9;
     --border:#cccccc;
     --surface:#f7f7f9;
     --footer:#f2f3f3;
-    --accent:#224b8d;
+    --accent:#1d4ed8;
     --accent-toggle:#4a90d9;
     --chip-a-bg:#eceefe;
-    --chip-a-fg:#3a3fd1;
+    --chip-a-fg:#1d4ed8;
     --chip-b-bg:#e1f5f7;
     --chip-b-fg:#0b6f7e;
     --btn-bg:#222222;
@@ -67,7 +67,7 @@
   .name-short{display:none}
 
   /* ================= MASTHEAD ================= */
-  .masthead{border-bottom:1px solid var(--line);background:var(--bg)}
+  .masthead{border-bottom:1px solid #f0f1f2;background:var(--bg)}
   .masthead-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
   .brand{text-decoration:none;font-weight:700;font-size:20px;color:var(--heading);white-space:nowrap}
   .nav{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;font-size:16px;color:var(--ink)}
@@ -87,7 +87,7 @@
   .author-urls{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13.5px;line-height:1.5;color:var(--ink)}
   .author-urls li{color:var(--ink)}
   .author-urls a{text-decoration:none;color:var(--ink)}
-  .author-urls a:hover{text-decoration:underline}
+  .author-urls a:hover{color:var(--accent);text-decoration:underline}
 
   /* ================= UNIFORM RIGHT CONTENT COLUMN ================= */
   .page-content{min-width:0;font-size:16px;line-height:1.6;color:var(--ink)}
@@ -97,14 +97,22 @@
   .motivation-box{
     background:var(--surface);
     border-left:4px solid #d6d6d6;
-    padding:14px 18px;
+    padding:15px 18px;
     margin:20px 0;
     border-radius:5px;
     color:var(--ink);
     font-size:16px;
-    line-height:1.6;
+    line-height:1.62;
   }
-  .section-title{font-size:20px;font-weight:700;color:var(--heading);margin:28px 0 14px;line-height:1.3}
+  .section-title{
+    font-size:20px;
+    font-weight:700;
+    color:var(--heading);
+    margin:28px 0 14px;
+    padding-bottom:8px;
+    border-bottom:1.5px solid var(--line);
+    line-height:1.3;
+  }
 
   /* ================= NEWS + 3D STAGE TWO-COLUMN ================= */
   .news-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,0.85fr);gap:24px;align-items:stretch;margin-bottom:28px}
@@ -128,11 +136,13 @@
   .hud b{font-weight:600;color:var(--heading);font-variant-numeric:tabular-nums;margin-left:auto}
   .hud .n{margin-top:4px;font-size:12px;color:var(--muted)}
 
-  /* ================= COLLAPSIBLE DETAILS SECTIONS ================= */
-  details.mm-sec{margin:24px 0}
+  /* ================= COLLAPSIBLE DETAILS SECTIONS (Underlined headings) ================= */
+  details.mm-sec{margin:26px 0}
   details.mm-sec > summary{
     cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:6px 0;user-select:none;
+    padding:0 0 8px 0;
+    border-bottom:1.5px solid var(--line);
+    user-select:none;
   }
   details.mm-sec > summary::-webkit-details-marker{display:none}
   .sum-left{display:flex;align-items:center;gap:10px}
@@ -159,7 +169,7 @@
 
   /* Publications Scroll Box */
   .pub-box{
-    margin-top:10px;border:2px solid var(--border);border-radius:10px;
+    margin-top:12px;border:2px solid var(--border);border-radius:10px;
     overflow-y:auto;max-height:500px;padding:16px;scrollbar-width:auto;background:#ffffff;
   }
   .pub-list{list-style:none;margin:0;padding:0;display:grid;gap:20px}
@@ -188,7 +198,7 @@
 
   /* Scrollable list boxes (Presentations, Patents, Experience) */
   .mm-box{
-    margin-top:10px;border:2px solid var(--border);border-radius:10px;
+    margin-top:12px;border:2px solid var(--border);border-radius:10px;
     overflow-y:auto;max-height:240px;padding:14px 18px;scrollbar-width:auto;background:#ffffff;
   }
   .mm-box ul{margin:0;padding-left:20px;display:grid;gap:10px;font-size:16px;line-height:1.6;color:var(--ink)}
@@ -209,9 +219,9 @@
   .mlayout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start;padding:36px 0 60px}
   .mmain{min-width:0}
   .mhead{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:4px}
-  .mhead h1{font-size:28px;font-weight:700;line-height:1.2;margin:0 0 18px;color:var(--heading)}
+  .mhead h1{font-size:28px;font-weight:700;line-height:1.2;margin:0 0 18px;padding-bottom:10px;border-bottom:1.5px solid var(--line);color:var(--heading)}
   .filters{display:grid;gap:28px;align-content:start;position:sticky;top:32px}
-  .fg h3{font-size:15px;font-weight:700;margin:0 0 10px;color:var(--heading)}
+  .fg h3{font-size:15px;font-weight:700;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--heading)}
   .fg label{display:flex;align-items:center;gap:10px;padding:4px 0;cursor:pointer;font-size:15px;color:var(--ink)}
   .fg label span.c{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
   .fg input{accent-color:var(--heading);width:16px;height:16px;margin:0}
@@ -241,7 +251,7 @@
   .install code{font-size:15px;overflow-x:auto;white-space:nowrap;min-width:0;flex:1}
   .detail{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:56px;margin-top:36px;padding-bottom:48px}
   .prose{min-width:0;font-size:16px;color:var(--ink)}
-  .prose h2{font-size:20px;font-weight:700;margin:40px 0 14px;color:var(--heading);scroll-margin-top:24px}
+  .prose h2{font-size:20px;font-weight:700;margin:40px 0 14px;padding-bottom:8px;border-bottom:1.5px solid var(--line);color:var(--heading);scroll-margin-top:24px}
   .prose h2:first-child{margin-top:0}
   .prose p{max-width:68ch;margin:0 0 16px;font-size:16px;color:var(--ink)}
   .prose ul{max-width:68ch;margin:0 0 16px;padding-left:20px;font-size:16px;color:var(--ink)}
@@ -268,7 +278,7 @@
   .tbl td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
   .tbl td.d{font-family:var(--mono);font-size:13px;white-space:nowrap;color:var(--ink)}
   .side{display:grid;gap:28px;align-content:start;font-size:14px;color:var(--ink)}
-  .side h3{font-size:14px;font-weight:700;color:var(--heading);margin:0 0 10px}
+  .side h3{font-size:14px;font-weight:700;color:var(--heading);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
   .kv{display:grid;gap:10px;margin:0}
   .kv div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e6e8ea;padding-bottom:10px}
   .kv dt{color:var(--ink)} .kv dd{margin:0;text-align:right;font-weight:600;color:var(--heading)}
@@ -371,7 +381,7 @@
         <div class="author-head">
           <h1 class="author-name"><span class="name-full">Rishi Chaitanya Nalluri</span><span class="name-short">Rishi</span></h1>
           <div class="author-bio">
-            <p>M.S. in AI @ Penn State</p>
+            <p>M.S. in AI @ <a href="https://www.psu.edu/" target="_blank" rel="noopener">Penn State</a></p>
           </div>
         </div>
         <div class="author-urls-wrap">
@@ -389,12 +399,12 @@
 
       <!-- RIGHT MAIN COLUMN -->
       <article class="page-content">
-        <p>Hi, I'm Rishi! I am a Master's student in Artificial Intelligence at Pennsylvania State University (GPA: 4.00/4.00), where I work as a Graduate Research Assistant advised by <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> and <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. I enjoy looking beneath high-level frameworks to understand the mathematics of how models train and generalize—and building better methods from the ground up, including the <a href="#zengrad-pytorch">ZenGrad</a> optimizer.</p>
+        <p>Hi, I'm Rishi! I am a Master's student in Artificial Intelligence at <a href="https://www.psu.edu/" target="_blank" rel="noopener">Pennsylvania State University</a> (GPA: 4.00/4.00), where I work as a Graduate Research Assistant advised by <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> and <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. I enjoy looking beneath high-level frameworks to understand the mathematics of how models train and generalize—and building better methods from the ground up, including the <a href="#zengrad-pytorch">ZenGrad</a> optimizer and <a href="#loglu-pytorch">LogLU</a> activation.</p>
 
-        <p>Alongside my graduate research, I build and maintain <a href="#models">open-source deep learning packages</a> for PyTorch and TensorFlow on PyPI, and serve as a peer reviewer for ICLR, NeurIPS, and ICML. I have also presented my work internationally at conferences including ICMLC and BSBB.</p>
+        <p>Alongside my graduate research, I build and maintain <a href="#models">open-source deep learning packages</a> for <a href="https://pytorch.org/" target="_blank" rel="noopener">PyTorch</a> and <a href="https://www.tensorflow.org/" target="_blank" rel="noopener">TensorFlow</a> on <a href="https://pypi.org/" target="_blank" rel="noopener">PyPI</a>, and serve as a peer reviewer for <a href="https://iclr.cc/" target="_blank" rel="noopener">ICLR</a>, <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS</a>, and <a href="https://icml.cc/" target="_blank" rel="noopener">ICML</a>. I have also presented my work internationally at conferences including <a href="https://www.icmlc.org/2024.html" target="_blank" rel="noopener">ICMLC 2024</a> and BSBB.</p>
 
         <div class="motivation-box">
-          I love connecting math with practical engineering—understanding why an algorithm behaves the way it does and turning new ideas into clean, reliable code.
+          Neural networks work remarkably well, yet the mathematics explaining why is still catching up—and that gap is what pulls me in. I am drawn to how gradients flow through a network, what keeps optimization stable or pushes it to collapse, and what lets a model generalize beyond the data it has seen. Rather than treating standard layers and optimizers as fixed building blocks, I like to go beneath the surface, rethink the underlying equations, and test whether a cleaner mathematical formulation can make models learn better.
         </div>
 
         <p>I am currently open to Summer 2027 internships in ML / Deep Learning Research and AI / LLM Engineering. You can reach me at <a href="mailto:rbn5301@psu.edu">rbn5301@psu.edu</a>.</p>
@@ -404,14 +414,14 @@
         <div class="news-grid">
           <div class="scroll-box" aria-label="News">
             <ul>
-              <li>[Nov '26] Started as a Graduate Research Assistant at Penn State, working on monocular 3D motion representation for Parkinson's disease motor analysis (targeting IEEE JBHI).</li>
-              <li>[Aug '26] Started my Masters in Artificial Intelligence at Pennsylvania State University.</li>
-              <li>[May '26] Launched large-scale benchmarking for <em>Gradients through Logarithmic Scaling Formulations</em> (ZenGrad) across vision, detection, segmentation, and LLMs (targeting ICML 2027).</li>
-              <li>[2026] Serving as a peer reviewer for ICLR 2026, NeurIPS 2026, and upcoming ICML 2027.</li>
-              <li>[2025] Released 4 open-source <a href="#models">PyPI packages</a> for LogLU and ZenGrad across PyTorch and TensorFlow.</li>
-              <li>[Sep '24] Began serving as a peer reviewer for ICLR 2025.</li>
-              <li>[Feb '24] 15-minute oral presentation at ICMLC 2024 in Shenzhen, China.</li>
-              <li>[Dec '22] Poster &amp; flash talk on ML for bio-oil prediction at BSBB 2022, IIT Guwahati.</li>
+              <li>[Nov '26] Started as a Graduate Research Assistant at <a href="https://www.psu.edu/" target="_blank" rel="noopener">Penn State</a>, working on monocular 3D motion representation for Parkinson's disease motor analysis (targeting <a href="https://www.embs.org/jbhi/" target="_blank" rel="noopener">IEEE JBHI</a>).</li>
+              <li>[Aug '26] Started my Masters in Artificial Intelligence at <a href="https://www.psu.edu/" target="_blank" rel="noopener">Pennsylvania State University</a>.</li>
+              <li>[May '26] Launched large-scale benchmarking for <em>Gradients through Logarithmic Scaling Formulations</em> (<a href="#zengrad-pytorch">ZenGrad</a>) across vision, detection, segmentation, and LLMs (targeting <a href="https://icml.cc/" target="_blank" rel="noopener">ICML 2027</a>).</li>
+              <li>[2026] Serving as a peer reviewer for <a href="https://iclr.cc/" target="_blank" rel="noopener">ICLR 2026</a>, <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS 2026</a>, and upcoming <a href="https://icml.cc/" target="_blank" rel="noopener">ICML 2027</a>.</li>
+              <li>[2025] Released 4 open-source <a href="#models">PyPI packages</a> for <a href="#loglu-pytorch">LogLU</a> and <a href="#zengrad-pytorch">ZenGrad</a> across <a href="https://pytorch.org/" target="_blank" rel="noopener">PyTorch</a> and <a href="https://www.tensorflow.org/" target="_blank" rel="noopener">TensorFlow</a>.</li>
+              <li>[Sep '24] Began serving as a peer reviewer for <a href="https://iclr.cc/" target="_blank" rel="noopener">ICLR 2025</a>.</li>
+              <li>[Feb '24] 15-minute oral presentation at <a href="https://www.icmlc.org/2024.html" target="_blank" rel="noopener">ICMLC 2024</a> in Shenzhen, China.</li>
+              <li>[Dec '22] Poster &amp; flash talk on ML for bio-oil prediction at BSBB 2022, <a href="https://www.iitg.ac.in/" target="_blank" rel="noopener">IIT Guwahati</a>.</li>
             </ul>
             <div class="scroll-fade"></div>
           </div>
@@ -421,7 +431,7 @@
             <div class="hud" id="hud">
               <div class="r" style="--c:#6f777d"><i class="sw"></i>SGD + momentum<b id="l-sgd">0.0000</b></div>
               <div class="r" style="--c:#222222"><i class="sw"></i>Adam<b id="l-adam">0.0000</b></div>
-              <div class="r" style="--c:#224b8d"><i class="sw"></i>ZenGrad (Proposed)<b id="l-zen">0.0000</b></div>
+              <div class="r" style="--c:#1d4ed8"><i class="sw"></i>ZenGrad (Proposed)<b id="l-zen">0.0000</b></div>
               <div class="n">step <span id="l-step">000</span> · toy loss surface · drag to rotate</div>
             </div>
           </div>
@@ -449,11 +459,12 @@
                   </div>
                   <div class="publication-details">
                     <div class="pub-title">Gradients through Logarithmic Scaling Formulations</div>
-                    <div class="pub-authors"><strong>Rishi Chaitanya Sri Prasad Nalluri</strong>, Poorni Murumuri</div>
-                    <div class="pub-venue">Ongoing, Targeting ICML 2027 (May 2026 – Present)</div>
+                    <div class="pub-authors"><strong>Rishi Chaitanya Sri Prasad Nalluri</strong>, Poorni Murumuri, <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Thao Minh Le</a>, <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Youakim Badr</a></div>
+                    <div class="pub-venue">Ongoing, Targeting <a href="https://icml.cc/" target="_blank" rel="noopener">ICML 2027</a> (May 2026 – Present)</div>
                     <div class="pub-badges">
                       <span>[<button type="button" data-abs aria-expanded="false">Details</button>]</span>
                       <span>[<a href="#zengrad-pytorch">ZenGrad</a>]</span>
+                      <span>[<a href="https://pypi.org/project/zengrad-pytorch/" target="_blank" rel="noopener">PyPI</a>]</span>
                       <span>[<a href="https://github.com/Rishichaitanya-Nalluri" target="_blank" rel="noopener">Code</a>]</span>
                     </div>
                     <div class="abs" hidden>
@@ -462,7 +473,7 @@
                         <li><strong>ImageNet-1K &amp; ImageNet-R:</strong> On ResNet-18 (from scratch), ZenGrad improved Top-1 by 0.47% over AdamW (up to 3.09% over Muon) and ImageNet-R by 1.33% over AdamW (up to 9.22% over AdaBelief). On fine-tuned DeiT-S/16, best on Top-1 and ImageNet-R (+0.34% over AdamW, up to +0.56% over Muon).</li>
                         <li><strong>Language Models:</strong> Evaluated on a Llama-style 60M decoder (C4), QLoRA fine-tuning of Qwen 7–8B, and RoBERTa-base/large fine-tuning (Alpaca &amp; Tulu-3 subset).</li>
                         <li><strong>Detection &amp; Segmentation:</strong> On PASCAL VOC (Faster R-CNN), AP<sub>50</sub> rose 0.74% over AdamW (up to 1.70% over AdaBelief) and AP<sub>75</sub> rose 1.51% over AdamW (up to 2.00% over Lion). On UperNet (ResNet-50), mAcc rose 1.62–1.91% over every baseline.</li>
-                        <li><strong>Monitoring:</strong> Integrated Weights &amp; Biases (Wandb) for live tracking of GPU metrics (memory, utilization, bandwidth) and training curves.</li>
+                        <li><strong>Monitoring:</strong> Integrated <a href="https://wandb.ai/" target="_blank" rel="noopener">Weights &amp; Biases (Wandb)</a> for live tracking of GPU metrics (memory, utilization, bandwidth) and training curves.</li>
                       </ul>
                     </div>
                   </div>
@@ -476,21 +487,22 @@
                       <line x1="36" y1="138" x2="256" y2="138" stroke="#cccccc" stroke-width="1.2"/>
                       <line x1="168" y1="22" x2="168" y2="176" stroke="#cccccc" stroke-width="1.2"/>
                       <path d="M 44 138 L 168 138 L 244 46" fill="none" stroke="#8a929a" stroke-width="1.5" stroke-dasharray="4 4"/>
-                      <path d="M 44 130 Q 112 124 168 96 L 244 96" fill="none" stroke="#224b8d" stroke-width="2"/>
+                      <path d="M 44 130 Q 112 124 168 96 L 244 96" fill="none" stroke="#1d4ed8" stroke-width="2"/>
                       <path d="M 44 172 C 95 168 140 156 168 138 L 244 46" fill="none" stroke="#222222" stroke-width="2.2"/>
                       <text x="52" y="42" style="fill:#222222;font-weight:600">LogLU f(x)</text>
-                      <text x="52" y="58" style="fill:#224b8d">LogLU f′(x)</text>
+                      <text x="52" y="58" style="fill:#1d4ed8">LogLU f′(x)</text>
                       <text x="52" y="74" style="fill:#5c636e">ReLU</text>
                       <text x="140" y="196" text-anchor="middle">Logarithmic Linear Units (LogLU)</text>
                     </svg>
                   </div>
                   <div class="publication-details">
                     <div class="pub-title">Logarithmic Linear Units (LogLU)</div>
-                    <div class="pub-authors"><strong>Rishi Chaitanya Sri Prasad Nalluri</strong></div>
-                    <div class="pub-venue">Ongoing, Targeting ICML 2027 Workshop</div>
+                    <div class="pub-authors"><strong>Rishi Chaitanya Sri Prasad Nalluri</strong>, Poorni Murumuri, <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Thao Minh Le</a>, <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Youakim Badr</a></div>
+                    <div class="pub-venue">Ongoing, Targeting <a href="https://icml.cc/" target="_blank" rel="noopener">ICML 2027</a> Workshop</div>
                     <div class="pub-badges">
                       <span>[<button type="button" data-abs aria-expanded="false">Details</button>]</span>
                       <span>[<a href="#loglu-pytorch">LogLU</a>]</span>
+                      <span>[<a href="https://pypi.org/project/loglu-pytorch/" target="_blank" rel="noopener">PyPI</a>]</span>
                       <span>[<a href="https://github.com/Rishichaitanya-Nalluri" target="_blank" rel="noopener">Code</a>]</span>
                     </div>
                     <div class="abs" hidden>
@@ -507,9 +519,9 @@
                       <rect x="12" y="28" width="76" height="44" rx="7" fill="none" stroke="#222222" stroke-width="1.5"/>
                       <text x="50" y="47" text-anchor="middle">2D Body</text>
                       <text x="50" y="61" text-anchor="middle">RTMW / DINO</text>
-                      <rect x="102" y="28" width="76" height="44" rx="7" fill="#224b8d" fill-opacity=".10" stroke="#224b8d" stroke-width="1.7"/>
-                      <text x="140" y="47" text-anchor="middle" style="fill:#224b8d">Multi-view</text>
-                      <text x="140" y="61" text-anchor="middle" style="fill:#224b8d">Teacher</text>
+                      <rect x="102" y="28" width="76" height="44" rx="7" fill="#1d4ed8" fill-opacity=".10" stroke="#1d4ed8" stroke-width="1.7"/>
+                      <text x="140" y="47" text-anchor="middle" style="fill:#1d4ed8">Multi-view</text>
+                      <text x="140" y="61" text-anchor="middle" style="fill:#1d4ed8">Teacher</text>
                       <rect x="192" y="28" width="76" height="44" rx="7" fill="none" stroke="#222222" stroke-width="1.5"/>
                       <text x="230" y="47" text-anchor="middle">Monocular</text>
                       <text x="230" y="61" text-anchor="middle">3D Student</text>
@@ -523,7 +535,7 @@
                   <div class="publication-details">
                     <div class="pub-title">Monocular 3D Motion Representation for Parkinson's Disease Motor Analysis</div>
                     <div class="pub-authors"><strong>Rishi Chaitanya Sri Prasad Nalluri</strong> (Advisors: <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a>, <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>)</div>
-                    <div class="pub-venue">Graduate Research Assistant, Pennsylvania State University — Ongoing, Targeting IEEE JBHI (Nov 2026 – Present)</div>
+                    <div class="pub-venue">Graduate Research Assistant, <a href="https://www.psu.edu/" target="_blank" rel="noopener">Pennsylvania State University</a> — Ongoing, Targeting <a href="https://www.embs.org/jbhi/" target="_blank" rel="noopener">IEEE JBHI</a> (Nov 2026 – Present)</div>
                     <div class="pub-badges">
                       <span>[<button type="button" data-abs aria-expanded="false">Details</button>]</span>
                     </div>
@@ -545,9 +557,9 @@
           </summary>
           <div class="mm-box">
             <ul>
-              <li><strong>ICMLC 2024</strong> (Shenzhen, China, Feb 2024): 15-minute oral presentation; achievement certificate and INR 77,000 travel grant. <a href="https://drive.google.com/file/d/1AZ3HA2xTCztiJyy_RjZoN22iXYnPSBmL/view" target="_blank" rel="noopener">[Certificate]</a></li>
-              <li><strong>BSBB 2022</strong> (IIT Guwahati, Dec 2022): Poster and flash talk on ML for bio-oil prediction; INR 22,000 travel grant. <a href="https://drive.google.com/file/d/1v60COYyBU4XSlDTuQwKztiJyy_RjZoN22iXYnPSBmL/view" target="_blank" rel="noopener">[Certificate]</a></li>
-              <li><strong>Supervised Machine Learning: Regression and Classification</strong>, Stanford University (2022). <a href="https://drive.google.com/file/d/1HV1QJLQBNzjBIxRNltceGNWbxMlM8Us3/view" target="_blank" rel="noopener">[Certificate]</a></li>
+              <li><strong><a href="https://www.icmlc.org/2024.html" target="_blank" rel="noopener">ICMLC 2024</a></strong> (Shenzhen, China, Feb 2024): 15-minute oral presentation; achievement certificate and INR 77,000 travel grant. <a href="https://drive.google.com/file/d/1AZ3HA2xTCztiJyy_RjZoN22iXYnPSBmL/view" target="_blank" rel="noopener">[Certificate]</a></li>
+              <li><strong>BSBB 2022</strong> (<a href="https://www.iitg.ac.in/" target="_blank" rel="noopener">IIT Guwahati</a>, Dec 2022): Poster and flash talk on ML for bio-oil prediction; INR 22,000 travel grant. <a href="https://drive.google.com/file/d/1v60COYyBU4XSlDTuQwKztiJyy_RjZoN22iXYnPSBmL/view" target="_blank" rel="noopener">[Certificate]</a></li>
+              <li><strong>Supervised Machine Learning: Regression and Classification</strong>, <a href="https://www.stanford.edu/" target="_blank" rel="noopener">Stanford University</a> (2022). <a href="https://drive.google.com/file/d/1HV1QJLQBNzjBIxRNltceGNWbxMlM8Us3/view" target="_blank" rel="noopener">[Certificate]</a></li>
               <li><strong>WEBMOBDEVTHON Hackathon</strong> (2022): 1st Runner-up. <a href="https://drive.google.com/file/d/1eo1O-QRipfAcb995K3zD-ndSpuv7xCIx/view" target="_blank" rel="noopener">[Certificate]</a></li>
               <li><strong>SMACATHON</strong> (2021): Winner, smart-city transportation concept. <a href="https://drive.google.com/file/d/1pT8B9endq5zzjeYUlJMQawnKddGY2-Zi/view" target="_blank" rel="noopener">[Certificate]</a></li>
               <li><strong>PRODEVTHON Hackathon</strong> (2021): Built a payments and utilities app. <a href="https://drive.google.com/file/d/1XcX_bBKCCLFzyPLmPxw0yFEhdfrA3sRd/view" target="_blank" rel="noopener">[Certificate]</a></li>
@@ -578,15 +590,15 @@
           <div class="mm-box">
             <ul>
               <li>
-                <strong>Graduate Research Assistant</strong>, Pennsylvania State University (Nov 2026 – Present)
-                <span class="sub">Greater Philadelphia, PA · Advisors: <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> &amp; <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. Building a monocular 3D motion representation for Parkinson's disease motor analysis via geometric teacher and SAM 3D Body student distillation, and testing ZenGrad across vision models, LLMs, and other architectures.</span>
+                <strong>Graduate Research Assistant</strong>, <a href="https://www.psu.edu/" target="_blank" rel="noopener">Pennsylvania State University</a> (Nov 2026 – Present)
+                <span class="sub">Greater Philadelphia, PA · Advisors: <a href="https://thaolmk54.github.io/" target="_blank" rel="noopener">Dr. Thao Minh Le</a> &amp; <a href="https://scholar.google.com/citations?user=-ocygQ0AAAAJ&amp;hl" target="_blank" rel="noopener">Dr. Youakim Badr</a>. Building a monocular 3D motion representation for Parkinson's disease motor analysis via geometric teacher and SAM 3D Body student distillation, and testing <a href="#zengrad-pytorch">ZenGrad</a> across vision models, LLMs, and other architectures.</span>
               </li>
               <li>
-                <strong>Reviewer — Top-Tier A* AI Conferences</strong>, ICLR 2025, 2026; NeurIPS 2026; ICML 2027 (upcoming) (Sep 2024 – Present)
+                <strong>Reviewer — Top-Tier A* AI Conferences</strong>, <a href="https://iclr.cc/" target="_blank" rel="noopener">ICLR</a> 2025, 2026; <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS</a> 2026; <a href="https://icml.cc/" target="_blank" rel="noopener">ICML</a> 2027 (upcoming) (Sep 2024 – Present)
                 <span class="sub">Reviewed ~10 research papers spanning machine learning, deep learning, and LLMs, delivering detailed technical feedback to authors.</span>
               </li>
               <li>
-                <strong>Masters in Artificial Intelligence</strong>, Pennsylvania State University (Aug 2026 – Dec 2027 expected)
+                <strong>Masters in Artificial Intelligence</strong>, <a href="https://www.psu.edu/" target="_blank" rel="noopener">Pennsylvania State University</a> (Aug 2026 – Dec 2027 expected)
                 <span class="sub">Greater Philadelphia, PA, USA · GPA 4.00/4.00</span>
               </li>
             </ul>
@@ -1170,9 +1182,9 @@ model.compile(
     };
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="LogLU value and derivative compared with ReLU">' + g +
       '<path d="' + path(relu) + '" fill="none" stroke="#6f777d" stroke-width="1.6" stroke-dasharray="4 4"/>' +
-      '<path d="' + path(d) + '" fill="none" stroke="#224b8d" stroke-width="2"/>' +
+      '<path d="' + path(d) + '" fill="none" stroke="#1d4ed8" stroke-width="2"/>' +
       '<path d="' + path(f) + '" fill="none" stroke="#222222" stroke-width="2"/>' +
-      lg(30, 'LogLU f(x)', '#222222') + lg(50, 'LogLU f′(x)', '#224b8d') + lg(70, 'ReLU', '#6f777d', true) +
+      lg(30, 'LogLU f(x)', '#222222') + lg(50, 'LogLU f′(x)', '#1d4ed8') + lg(70, 'ReLU', '#6f777d', true) +
       '<text class="ax" x="' + ((l + W - r) / 2) + '" y="' + (H - 4) + '" text-anchor="middle">input x</text></svg>';
   }
 
@@ -1350,11 +1362,11 @@ model.compile(
       bg: [255, 255, 255],
       ink: [34, 34, 34],
       muted: [111, 119, 125],
-      accent: [34, 75, 141],
+      accent: [29, 78, 216],
       line: 'rgba(34,34,34,0.20)',
       inkS: '#222222',
       mutS: '#6f777d',
-      accS: '#224b8d',
+      accS: '#1d4ed8',
       bgS: '#ffffff'
     };
     function mix(a, b, t) {
