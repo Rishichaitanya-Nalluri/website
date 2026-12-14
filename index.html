@@ -181,10 +181,12 @@
   .teaser-img{
     width:148px;min-width:148px;aspect-ratio:4/3;border-radius:4px;
     border:1px solid #dddddd;background:#ffffff;overflow:hidden;flex-shrink:0;
-    display:grid;place-items:center;
+    display:flex;align-items:center;justify-content:center;
   }
   .teaser-img.soft{background:var(--surface)}
-  .teaser-img img,.teaser-img svg{width:100%;height:100%;object-fit:contain;display:block}
+  .teaser-img img,.teaser-img svg{
+    width:100%;height:100%;object-fit:contain;object-position:center;display:block;margin:auto;
+  }
   .teaser-img svg text{font-family:var(--sans);font-weight:500;font-size:11px;fill:#000000}
   .publication-details{flex:1;min-width:0;font-size:17px;line-height:1.62;color:#000000}
   .pub-title{font-size:17px;font-weight:700;color:#000000;margin:0 0 2px;line-height:1.45}
@@ -487,7 +489,7 @@
               <li class="selected-publication">
                 <div class="publication-item">
                   <div class="teaser-img">
-                    <img src="https://drive.google.com/thumbnail?id=1mJQg7iMQQ4mmoqapr_FA8XbORNhfnMYl&amp;sz=w1200" alt="Gradients through logarithmic scaling: ZenGrad optimizer flowchart" referrerpolicy="no-referrer">
+                    <img src="https://drive.google.com/thumbnail?id=1rQSfHqFYsH8YF-c7mQhOPEkKOeH604-0&amp;sz=w1200" alt="Gradients through logarithmic scaling: ZenGrad optimizer flowchart" referrerpolicy="no-referrer">
                   </div>
                   <div class="publication-details">
                     <div class="pub-title">Gradients through Logarithmic Scaling Formulations</div>
@@ -516,15 +518,15 @@
                 <div class="publication-item">
                   <div class="teaser-img soft">
                     <svg viewBox="0 0 280 210" role="img" aria-label="Logarithmic Linear Units (LogLU) activation curve and derivative">
-                      <line x1="36" y1="138" x2="256" y2="138" stroke="#cccccc" stroke-width="1.2"/>
-                      <line x1="168" y1="22" x2="168" y2="176" stroke="#cccccc" stroke-width="1.2"/>
-                      <path d="M 44 138 L 168 138 L 244 46" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="4 4"/>
-                      <path d="M 44 130 Q 112 124 168 96 L 244 96" fill="none" stroke="#0066ff" stroke-width="2"/>
-                      <path d="M 44 172 C 95 168 140 156 168 138 L 244 46" fill="none" stroke="#000000" stroke-width="2.2"/>
-                      <text x="52" y="42" style="fill:#000000;font-weight:600">LogLU f(x)</text>
-                      <text x="52" y="58" style="fill:#0066ff">LogLU f′(x)</text>
-                      <text x="52" y="74" style="fill:#000000">ReLU</text>
-                      <text x="140" y="196" text-anchor="middle">Logarithmic Linear Units (LogLU)</text>
+                      <line x1="26" y1="114" x2="254" y2="114" stroke="#cccccc" stroke-width="1.2"/>
+                      <line x1="146" y1="18" x2="146" y2="174" stroke="#cccccc" stroke-width="1.2"/>
+                      <path d="M 26 114 L 146 114 L 230 30" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="4 4"/>
+                      <path d="M 26 108 L 56 106.5 L 86 104 L 116 99 L 131 94 L 146 84 L 242 84" fill="none" stroke="#0066ff" stroke-width="2"/>
+                      <path d="M 26 162.3 L 56 155.6 L 86 147 L 116 134.8 L 131 126.2 L 146 114 L 230 30" fill="none" stroke="#000000" stroke-width="2.2"/>
+                      <text x="34" y="34" style="fill:#000000;font-weight:600">LogLU f(x)</text>
+                      <text x="34" y="50" style="fill:#0066ff">LogLU f′(x)</text>
+                      <text x="34" y="66" style="fill:#000000">ReLU</text>
+                      <text x="140" y="195" text-anchor="middle">Logarithmic Linear Units (LogLU)</text>
                     </svg>
                   </div>
                   <div class="publication-details">
@@ -546,23 +548,8 @@
 
               <li class="selected-publication">
                 <div class="publication-item">
-                  <div class="teaser-img soft">
-                    <svg viewBox="0 0 280 210" role="img" aria-label="Multi-view Teacher to Monocular Student 3D Estimation pipeline">
-                      <rect x="12" y="28" width="76" height="44" rx="7" fill="none" stroke="#000000" stroke-width="1.5"/>
-                      <text x="50" y="47" text-anchor="middle">2D Body</text>
-                      <text x="50" y="61" text-anchor="middle">RTMW / DINO</text>
-                      <rect x="102" y="28" width="76" height="44" rx="7" fill="#0066ff" fill-opacity=".10" stroke="#0066ff" stroke-width="1.7"/>
-                      <text x="140" y="47" text-anchor="middle" style="fill:#0066ff">Multi-view</text>
-                      <text x="140" y="61" text-anchor="middle" style="fill:#0066ff">Teacher</text>
-                      <rect x="192" y="28" width="76" height="44" rx="7" fill="none" stroke="#000000" stroke-width="1.5"/>
-                      <text x="230" y="47" text-anchor="middle">Monocular</text>
-                      <text x="230" y="61" text-anchor="middle">3D Student</text>
-                      <path d="M88 50 L102 50 M178 50 L192 50" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
-                      <rect x="34" y="102" width="212" height="54" rx="7" fill="none" stroke="#cccccc" stroke-width="1.4" stroke-dasharray="3 3"/>
-                      <text x="140" y="124" text-anchor="middle">Weighted Triangulation + MHR Fit</text>
-                      <text x="140" y="142" text-anchor="middle">SAM 3D Body (DINOv3 ViT-L)</text>
-                      <text x="140" y="192" text-anchor="middle">TULIP &amp; PD4T · F1 +24.3% (2D)</text>
-                    </svg>
+                  <div class="teaser-img">
+                    <img src="https://drive.google.com/thumbnail?id=1o2luT9iEGahk72GMrOu5ZYz_XbzCqxiH&amp;sz=w1200" alt="Monocular 3D Motion Representation for Parkinson's Disease Motor Analysis pipeline" referrerpolicy="no-referrer">
                   </div>
                   <div class="publication-details">
                     <div class="pub-title">Monocular 3D Motion Representation for Parkinson's Disease Motor Analysis</div>
